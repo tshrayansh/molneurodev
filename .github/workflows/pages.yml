@@ -30,8 +30,8 @@ jobs:
       - name: Prepare production artifact
         run: |
           mkdir -p _site
+          shopt -s nullglob
           cp -r *.html *.xml *.txt *.svg *.ico .nojekyll assets data _site/
-          # Optional CNAME support
           if [ -f CNAME ]; then cp CNAME _site/; fi
 
       - name: Upload Pages artifact
