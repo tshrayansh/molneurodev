@@ -1,0 +1,41 @@
+{
+  "name": "Molecular Neurodevelopment Lab",
+  "abbreviation": "MNDL",
+  "tagline": "Understanding the contribution of molecules to behaviour and disease",
+  "institution": "School of Biology, Indian Institute of Science Education and Research (IISER) Thiruvananthapuram",
+  "institution_short": "School of Biology · IISER Thiruvananthapuram",
+  "address": {
+    "room": "B108",
+    "lab": "Molecular Neurodevelopment Lab",
+    "department": "School of Biology",
+    "institution": "IISER Thiruvananthapuram",
+    "street": "Maruthamala PO, Vithura",
+    "city": "Thiruvananthapuram",
+    "pincode": "695551",
+    "state": "Kerala",
+    "country": "India"
+  },
+  "full_address": "B108, Molecular Neurodevelopment Lab, School of Biology, IISER Thiruvananthapuram, Maruthamala PO, Vithura, Thiruvananthapuram 695551, Kerala, India",
+  "pi": {
+    "name": "Amrutha Swaminathan",
+    "designation": "Principal Investigator",
+    "email": "amrutha.swaminathan@iisertvm.ac.in",
+    "phone": "+91-471-2778348"
+  },
+  "lab_phone": "+91-471-2778354",
+  "email": "amrutha.swaminathan@iisertvm.ac.in",
+  "links": {
+    "scholar": "https://scholar.google.com/citations?hl=en&user=fxPimXIAAAAJ",
+    "linkedin": "https://www.linkedin.com/in/amrutha-swaminathan-2b568717/",
+    "twitter": "https://x.com/AmruthaSwamina1",
+    "twitter_handle": "@AmruthaSwamina1",
+    "school_of_biology": "https://biology.iisertvm.ac.in/",
+    "iisertvm": "https://www.iisertvm.ac.in/",
+    "phd_programme": "https://www.iisertvm.ac.in/pages/phd_programme",
+    "osm_map": "https://www.openstreetmap.org/search?query=IISER%20Thiruvananthapuram#map=16/8.6833/77.1450"
+  },
+  "founding": "June 2023",
+  "campus_description": "A campus surrounded by hills and in the lap of nature.",
+  "copyright_statement": "© Molecular Neurodevelopment Lab, IISER Thiruvananthapuram",
+  "last_updated": "2026-11-30"
+}

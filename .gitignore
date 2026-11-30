@@ -1,0 +1,19 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local build and temp
+/tmp/
+_site/
+
+# Raw full-resolution Wix downloads (regenerable via scripts/download_and_optimize.py)
+assets-raw/*
+!assets-raw/README.md

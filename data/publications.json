@@ -1,0 +1,441 @@
+[
+  {
+    "id": "srivastava-2024-anxiety",
+    "type": "article",
+    "year": 2024,
+    "title": "Anxiety in aquatics: Leveraging machine learning models to predict adult zebrafish behavior.",
+    "authors": [
+      "Srivastava V",
+      "Muralidharan A",
+      "Swaminathan A#",
+      "Poulose A#"
+    ],
+    "journal": "Neuroscience",
+    "volume_issue_pages": "2024",
+    "doi": "https://doi.org/10.1016/j.neuroscience.2024.12.013",
+    "scholar_url": "https://scholar.google.com/scholar?q=Anxiety%20in%20aquatics%3A%20Leveraging%20machine%20learning%20models%20to%20predict%20adult%20zebrafish%20behavior",
+    "highlights": [
+      {
+        "label": "IBRO Feature",
+        "url": "https://ibro.org/ai-machine-learning-zebrafish-anxiety-behavior-study/"
+      },
+      {
+        "label": "Research Matters",
+        "url": "https://researchmatters.in/news/fishy-feelings-how-ai-helping-us-understand-anxiety-fish"
+      }
+    ],
+    "pre_lab": false,
+    "status_note": null
+  },
+  {
+    "id": "muralidharan-2024-deep-learning",
+    "type": "article",
+    "year": 2024,
+    "title": "Deep learning dives: Predicting anxiety in zebrafish through novel tank assay analysis.",
+    "authors": [
+      "Muralidharan A",
+      "Swaminathan A",
+      "Poulose A"
+    ],
+    "journal": "Physiology & Behavior",
+    "volume_issue_pages": "2024",
+    "doi": "https://doi.org/10.1016/j.physbeh.2024.114696",
+    "scholar_url": "https://scholar.google.com/scholar?q=Deep%20learning%20dives%3A%20Predicting%20anxiety%20in%20zebrafish%20through%20novel%20tank%20assay%20analysis",
+    "highlights": [],
+    "pre_lab": false,
+    "status_note": null
+  },
+  {
+    "id": "swaminathan-2023-stress-resilience",
+    "type": "article",
+    "year": 2023,
+    "title": "Stress resilience is established during development and is regulated by complement factors.",
+    "authors": [
+      "Swaminathan A#",
+      "Gliksberg M",
+      "Anbalagan S",
+      "Wigoda N",
+      "Levkowitz G#"
+    ],
+    "journal": "Cell Rep",
+    "volume_issue_pages": "42(1):111973",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=Stress%20resilience%20is%20established%20during%20development%20and%20is%20regulated%20by%20complement%20factors",
+    "highlights": [
+      {
+        "label": "Highlight",
+        "url": "https://lnkd.in/dp6sJUGC"
+      }
+    ],
+    "pre_lab": true,
+    "status_note": null
+  },
+  {
+    "id": "peles-2023-glucocorticoid",
+    "type": "article",
+    "year": 2023,
+    "title": "Glucocorticoid-sensitive period of corticotroph development: implications for mechanisms of early life stress.",
+    "authors": [
+      "Peles G*",
+      "Swaminathan A*#",
+      "Levkowitz G#"
+    ],
+    "journal": "J Neuroendocrinol",
+    "volume_issue_pages": "2023",
+    "doi": "https://doi.org/10.1111/jne.13229",
+    "scholar_url": "https://scholar.google.com/scholar?q=Glucocorticoid-sensitive%20period%20of%20corticotroph%20development%3A%20implications%20for%20mechanisms%20of%20early%20life%20stress",
+    "highlights": [],
+    "pre_lab": true,
+    "status_note": "Listed as In press on the former site"
+  },
+  {
+    "id": "ochiai-2020-chromatin",
+    "type": "article",
+    "year": 2020,
+    "title": "Chromatin Protein PC4 Orchestrates B Cell Differentiation by Collaborating with IKAROS and IRF4.",
+    "authors": [
+      "Ochiai K#",
+      "Yamaoka M",
+      "Swaminathan A",
+      "Shima H",
+      "Hiura H",
+      "Matsumoto M",
+      "Kurotaki D",
+      "Nakabayashi J",
+      "Funayama R",
+      "Nakayama K",
+      "Arima T",
+      "Ikawa T",
+      "Tamura T",
+      "Sciammas R",
+      "Bouvet P",
+      "Kundu TK#",
+      "Igarashi K#"
+    ],
+    "journal": "Cell Rep",
+    "volume_issue_pages": "33(12):108517",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=Chromatin%20Protein%20PC4%20Orchestrates%20B%20Cell%20Differentiation%20by%20Collaborating%20with%20IKAROS%20and%20IRF4",
+    "highlights": [],
+    "pre_lab": true,
+    "status_note": null
+  },
+  {
+    "id": "biran-2020-ptsd",
+    "type": "article",
+    "year": 2020,
+    "title": "Splice-specific deficiency of the PTSD-associated gene PAC1 leads to a paradoxical age-dependent stress behaviour.",
+    "authors": [
+      "Biran J#",
+      "Gliksberg M",
+      "Shirat I",
+      "Swaminathan A",
+      "Levitas-Djerbi T",
+      "Appelbaum L",
+      "Levkowitz G#"
+    ],
+    "journal": "Sci Rep",
+    "volume_issue_pages": "10:9559",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=Splice-specific%20deficiency%20of%20the%20PTSD-associated%20gene%20PAC1%20leads%20to%20a%20paradoxical%20age-dependent%20stress%20behaviour",
+    "highlights": [],
+    "pre_lab": true,
+    "status_note": null
+  },
+  {
+    "id": "swaminathan-2019-luteolin",
+    "type": "article",
+    "year": 2019,
+    "title": "The Dietary Flavonoid, Luteolin, Negatively Affects Neuronal Differentiation.",
+    "authors": [
+      "Swaminathan A*",
+      "Basu M*",
+      "Bekri A",
+      "Drapeau P",
+      "Kundu TK"
+    ],
+    "journal": "Front Mol Neurosci",
+    "volume_issue_pages": "12:41",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=The%20Dietary%20Flavonoid%2C%20Luteolin%2C%20Negatively%20Affects%20Neuronal%20Differentiation",
+    "highlights": [],
+    "pre_lab": true,
+    "status_note": null
+  },
+  {
+    "id": "dhanasekaran-2019-aurora-a",
+    "type": "article",
+    "year": 2019,
+    "title": "Unravelling the role of Aurora A beyond centrosomes and spindle assembly: Implications in muscle differentiation.",
+    "authors": [
+      "Dhanasekaran K",
+      "Bose A",
+      "Rao V",
+      "Boopathi R",
+      "Shankar S",
+      "Rao V",
+      "Swaminathan A",
+      "Vasudevan M",
+      "Taneja R",
+      "Kundu TK"
+    ],
+    "journal": "FASEB J",
+    "volume_issue_pages": "33(1):219-230",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=Unravelling%20the%20role%20of%20Aurora%20A%20beyond%20centrosomes%20and%20spindle%20assembly%3A%20Implications%20in%20muscle%20differentiation",
+    "highlights": [],
+    "pre_lab": true,
+    "status_note": null
+  },
+  {
+    "id": "samarut-2018-gaba",
+    "type": "article",
+    "year": 2018,
+    "title": "Gamma-aminobutyric acid receptor alpha 1 subunit loss of function causes genetic generalized epilepsy by impairing inhibitory network neurodevelopment.",
+    "authors": [
+      "Samarut É",
+      "Swaminathan A",
+      "Riché R",
+      "Liao M",
+      "Hassan-Abdi R",
+      "Renault S",
+      "Allard M",
+      "Dufour L",
+      "Cossette P",
+      "Soussi-Yanicostas N",
+      "Drapeau P"
+    ],
+    "journal": "Epilepsia",
+    "volume_issue_pages": "59(11):2061-2074",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=Gamma-aminobutyric%20acid%20receptor%20alpha%201%20subunit%20loss%20of%20function%20causes%20genetic%20generalized%20epilepsy%20by%20impairing%20inhibitory%20network%20neurodevelopment",
+    "highlights": [],
+    "pre_lab": true,
+    "status_note": null
+  },
+  {
+    "id": "swaminathan-2018-depdc5",
+    "type": "article",
+    "year": 2018,
+    "title": "Non-canonical mTOR-independent role of DEPDC5 in regulating GABAergic network development.",
+    "authors": [
+      "Swaminathan A",
+      "Hassan-Abdi R",
+      "Renault S",
+      "Siekierska A",
+      "Riché R",
+      "Liao M",
+      "de Witte PAM",
+      "Yanicostas C",
+      "Soussi-Yanicostas N",
+      "Drapeau P#",
+      "Samarut É#"
+    ],
+    "journal": "Curr Biol",
+    "volume_issue_pages": "28(12):1924-1937",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=Non-canonical%20mTOR-independent%20role%20of%20DEPDC5%20in%20regulating%20GABAergic%20network%20development",
+    "highlights": [],
+    "pre_lab": true,
+    "status_note": null
+  },
+  {
+    "id": "swaminathan-2018-c9orf72",
+    "type": "article",
+    "year": 2018,
+    "title": "Expression of C9orf72-related dipeptides impairs motor function in a vertebrate model.",
+    "authors": [
+      "Swaminathan A",
+      "Bouffard M",
+      "Liao M",
+      "Ryan S",
+      "Bennion-Callister J",
+      "Pickering-Brown SM",
+      "Armstrong GA",
+      "Drapeau P"
+    ],
+    "journal": "Hum Mol Genet",
+    "volume_issue_pages": "27(10):1754-1762",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=Expression%20of%20C9orf72-related%20dipeptides%20impairs%20motor%20function%20in%20a%20vertebrate%20model",
+    "highlights": [],
+    "pre_lab": true,
+    "status_note": null
+  },
+  {
+    "id": "swaminathan-2016-pc4-memory",
+    "type": "article",
+    "year": 2016,
+    "title": "Transcriptional coactivator and chromatin protein PC4 is involved in hippocampal neurogenesis and spatial memory extinction.",
+    "authors": [
+      "Swaminathan A",
+      "Delage H",
+      "Chatterjee S",
+      "Belgarbi-Dutron L",
+      "Cassel R",
+      "Martinez N",
+      "Cosquer B",
+      "Kumari S",
+      "Mongelard F",
+      "Lannes B",
+      "Cassel JC",
+      "Boutillier AL#",
+      "Bouvet P#",
+      "Kundu TK#"
+    ],
+    "journal": "J Biol Chem",
+    "volume_issue_pages": "291(39):20303-14",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=Transcriptional%20coactivator%20and%20chromatin%20protein%20PC4%20is%20involved%20in%20hippocampal%20neurogenesis%20and%20spatial%20memory%20extinction",
+    "highlights": [
+      {
+        "label": "The Telegraph",
+        "url": "https://www.telegraphindia.com/science-tech/the-lightness-of-forgetting/cid/1377136"
+      }
+    ],
+    "pre_lab": true,
+    "status_note": null
+  },
+  {
+    "id": "dhanasekaran-2016-pc4-aurora",
+    "type": "article",
+    "year": 2016,
+    "title": "Multifunctional human transcriptional coactivator protein PC4 is a substrate of Aurora kinases and activates the Aurora enzymes.",
+    "authors": [
+      "Dhanasekaran K",
+      "Kumari S",
+      "Boopathi R",
+      "Shima H",
+      "Swaminathan A",
+      "Bachu M",
+      "Ranga U",
+      "Igarashi K",
+      "Kundu TK"
+    ],
+    "journal": "FEBS J",
+    "volume_issue_pages": "283(6):968-985",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=Multifunctional%20human%20transcriptional%20coactivator%20protein%20PC4%20is%20a%20substrate%20of%20Aurora%20kinases%20and%20activates%20the%20Aurora%20enzymes",
+    "highlights": [],
+    "pre_lab": true,
+    "status_note": null
+  },
+  {
+    "id": "selvi-2015-p300",
+    "type": "article",
+    "year": 2015,
+    "title": "Inhibition of p300 lysine acetyltransferase activity by luteolin reduces tumor growth in head and neck squamous cell carcinoma (HNSCC) xenograft mouse model.",
+    "authors": [
+      "Selvi RB",
+      "Swaminathan A",
+      "Chatterjee S",
+      "Shanmugam MK",
+      "Li F",
+      "Ramakrishnan GB",
+      "Siveen KS",
+      "Chinnathambi A",
+      "Emam ZM",
+      "Alharbi SA",
+      "Basha J",
+      "Bhat A",
+      "Vasudevan M",
+      "Dharmarajan A",
+      "Sethi G",
+      "Kundu TK"
+    ],
+    "journal": "Oncotarget",
+    "volume_issue_pages": "6(41):43806",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=Inhibition%20of%20p300%20lysine%20acetyltransferase%20activity%20by%20luteolin%20reduces%20tumor%20growth%20in%20head%20and%20neck%20squamous%20cell%20carcinoma%20xenograft%20mouse%20model",
+    "highlights": [],
+    "pre_lab": true,
+    "status_note": null
+  },
+  {
+    "id": "selvi-2015-carm1",
+    "type": "article",
+    "year": 2015,
+    "title": "CARM1 regulates astroglial lineage through transcriptional regulation of Nanog and posttranscriptional regulation by miR92a.",
+    "authors": [
+      "Selvi BR*",
+      "Swaminathan A*",
+      "Maheshwari U",
+      "Nagabhushana A",
+      "Mishra RK",
+      "Kundu TK"
+    ],
+    "journal": "Mol Biol Cell",
+    "volume_issue_pages": "26(2):316-26",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=CARM1%20regulates%20astroglial%20lineage%20through%20transcriptional%20regulation%20of%20Nanog%20and%20posttranscriptional%20regulation%20by%20miR92a",
+    "highlights": [],
+    "pre_lab": true,
+    "status_note": null
+  },
+  {
+    "id": "swaminathan-2014-neurogenesis",
+    "type": "review",
+    "year": 2014,
+    "title": "Modulation of neurogenesis by targeting epigenetic enzymes using small molecules: an overview.",
+    "authors": [
+      "Swaminathan A",
+      "Kumar M",
+      "Halder Sinha S",
+      "Schneider-Anthony A",
+      "Boutillier AL",
+      "Kundu TK"
+    ],
+    "journal": "ACS Chem Neurosci",
+    "volume_issue_pages": "5(12):1164-77",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=Modulation%20of%20neurogenesis%20by%20targeting%20epigenetic%20enzymes%20using%20small%20molecules%3A%20an%20overview",
+    "highlights": [],
+    "pre_lab": true,
+    "status_note": null
+  },
+  {
+    "id": "schneider-2013-hats",
+    "type": "review",
+    "year": 2013,
+    "title": "Acetyltransferases (HATs) as targets for neurological therapeutics.",
+    "authors": [
+      "Schneider A",
+      "Chatterjee S",
+      "Bousiges O",
+      "Selvi BR",
+      "Swaminathan A",
+      "Cassel R",
+      "Blanc F",
+      "Kundu TK",
+      "Boutillier AL"
+    ],
+    "journal": "Neurotherapeutics",
+    "volume_issue_pages": "10(4):568",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=Acetyltransferases%20%28HATs%29%20as%20targets%20for%20neurological%20therapeutics",
+    "highlights": [],
+    "pre_lab": true,
+    "status_note": null
+  },
+  {
+    "id": "kumari-2012-chromatin",
+    "type": "chapter",
+    "year": 2012,
+    "title": "Chromatin Organization, Epigenetics and Differentiation: An evolutionary perspective.",
+    "authors": [
+      "Kumari S",
+      "Swaminathan A",
+      "Chatterjee S",
+      "Senapati P",
+      "Boopathi R",
+      "Kundu TK"
+    ],
+    "journal": "Subcell Biochem",
+    "volume_issue_pages": "61:3-35",
+    "doi": null,
+    "scholar_url": "https://scholar.google.com/scholar?q=Chromatin%20Organization%2C%20Epigenetics%20and%20Differentiation%3A%20An%20evolutionary%20perspective",
+    "highlights": [],
+    "pre_lab": true,
+    "status_note": "Book: Epigenetics: development and disease"
+  }
+]

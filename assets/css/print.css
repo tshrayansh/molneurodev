@@ -1,0 +1,80 @@
+/* ==========================================================================
+   PRINT STYLESHEET: MNDL
+   ========================================================================== */
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.4;
+    background: #FFFFFF !important;
+  }
+
+  /* Hide interactive, navigational and non-essential UI */
+  .site-header,
+  .mobile-nav-drawer,
+  .mobile-menu-btn,
+  .skip-link,
+  .filter-bar,
+  .pub-controls,
+  .btn,
+  .btn-citation,
+  .lightbox-modal,
+  .zebra-divider,
+  .footer-links,
+  .footer-bottom {
+    display: none !important;
+  }
+
+  a, a:visited {
+    text-decoration: underline;
+    color: #000000 !important;
+  }
+
+  /* Expand all disclosure bios */
+  details {
+    display: block !important;
+  }
+
+  details > summary {
+    display: none !important;
+  }
+
+  .member-bio-text {
+    display: block !important;
+    font-size: 10pt;
+    padding-top: 0.5rem;
+  }
+
+  /* Prevent page cuts */
+  .pub-item,
+  .member-card,
+  .alumni-card,
+  .timeline-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-bottom: 1px solid #CCC !important;
+    padding-block: 0.75rem !important;
+  }
+
+  h1, h2, h3 {
+    page-break-after: avoid;
+    break-after: avoid;
+    color: #000000 !important;
+  }
+
+  /* Header banner for printed document */
+  .site-footer {
+    border-top: 1px solid #000 !important;
+    padding-top: 1rem !important;
+    margin-top: 2rem !important;
+  }
+}
