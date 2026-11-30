@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Verify WCAG 2.2 AA Color Contrast Ratios for all design token pairs.
+Verify WCAG 2.2 AA Color Contrast Ratios for MNDL Addendum A design tokens.
 Formula: Contrast Ratio = (L1 + 0.05) / (L2 + 0.05)
 Where L is relative luminance: L = 0.2126 * R + 0.7152 * G + 0.0722 * B
 Requirements:
@@ -27,49 +27,61 @@ def contrast_ratio(hex1, hex2):
     l2 = min(lum1, lum2)
     return (l1 + 0.05) / (l2 + 0.05)
 
-# Color tokens from tokens.css
+# Color tokens from Addendum A
 TOKENS = {
-    '--bg': '#FAF7F0',
-    '--bg-alt': '#EBEFE8',
-    '--bg-dark': '#0E2433',
-    '--text': '#14202B',
-    '--text-muted': '#4A5763',
-    '--accent': '#276B66',
-    '--accent-hover': '#1B514D',
-    '--accent-2': '#A8482A',
-    '--text-on-dark': '#F1EEE6',
-    '--text-muted-on-dark': '#B7C4CC',
-    '--btn-bg': '#0E2433',
-    '--btn-text': '#FAF7F0',
-    '--focus-dark': '#E6B65C',
+    '--bg': '#F7F6F2',            # Bench white
+    '--bg-alt': '#ECEBE5',        # Bench secondary
+    '--plate': '#E1E0D8',         # 96-well microplate body
+    '--well': '#FBFAF7',          # Well fill
+    '--ink': '#14202B',           # Primary text & outlines
+    '--ink-muted': '#4F5C67',     # Secondary text / coordinates
+    '--rule': '#CFCDC3',          # Rule lines
+    '--blue': '#1F5FA8',          # Fast recoverer / Resilient link
+    '--amber': '#E0A31B',         # Slow recoverer (fill only with ink outline)
+    '--amber-text': '#8A6200',    # Amber text (5.1:1 on bg)
+    '--dark': '#0E1A24',          # Dark footer band
+    '--on-dark': '#F1EEE6',       # Text on dark
+    '--on-dark-muted': '#AFBDC6', # Muted text on dark
+    '--tape-black': '#111111',    # Tape black
+    '--tape-yellow': '#F2C230',   # Tape yellow
     '--white': '#FFFFFF',
 }
 
 TEST_PAIRS = [
-    # Light background body copy
-    ('Primary Text on Ivory Background', '--text', '--bg', 4.5),
-    ('Muted Text on Ivory Background', '--text-muted', '--bg', 4.5),
-    ('Teal Accent Links on Ivory Background', '--accent', '--bg', 4.5),
-    ('Primary Text on Sage Mist Background', '--text', '--bg-alt', 4.5),
-    ('Muted Text on Sage Mist Background', '--text-muted', '--bg-alt', 4.5),
-    ('Primary Text on Card White', '--text', '--white', 4.5),
-    ('Muted Text on Card White', '--text-muted', '--white', 4.5),
-    ('Teal Accent on Card White', '--accent', '--white', 4.5),
+    # Bench White Background
+    ('Ink on Bench White', '--ink', '--bg', 4.5),
+    ('Muted Ink on Bench White', '--ink-muted', '--bg', 4.5),
+    ('Blue Links on Bench White', '--blue', '--bg', 4.5),
+    ('Amber Text on Bench White', '--amber-text', '--bg', 4.5),
     
-    # Dark background hero and footer
-    ('Text on Midnight Navy Background', '--text-on-dark', '--bg-dark', 4.5),
-    ('Muted Text on Midnight Navy Background', '--text-muted-on-dark', '--bg-dark', 4.5),
-    ('Button Text on Button Background', '--btn-text', '--btn-bg', 4.5),
-    ('Focus Ring Gold on Midnight Navy', '--focus-dark', '--bg-dark', 3.0),
+    # Bench Secondary Background
+    ('Ink on Bench Alt', '--ink', '--bg-alt', 4.5),
+    ('Muted Ink on Bench Alt', '--ink-muted', '--bg-alt', 4.5),
+    ('Blue Links on Bench Alt', '--blue', '--bg-alt', 4.5),
     
-    # Large UI & Terracotta indicators (3.0:1 threshold for large text/badges)
-    ('Terracotta Marker on Ivory (Large/Badge)', '--accent-2', '--bg', 3.0),
+    # Well Fill Background
+    ('Ink on Well Fill', '--ink', '--well', 4.5),
+    ('Muted Ink on Well Fill', '--ink-muted', '--well', 4.5),
+    ('Blue on Well Fill', '--blue', '--well', 4.5),
+    
+    # Dark Footer Band
+    ('Text on Dark Footer', '--on-dark', '--dark', 4.5),
+    ('Muted Text on Dark Footer', '--on-dark-muted', '--dark', 4.5),
+    
+    # Tape Badges
+    ('White on Black Tape', '--white', '--tape-black', 4.5),
+    ('Black on Yellow Tape', '--tape-black', '--tape-yellow', 4.5),
+    ('White on Blue Tape', '--white', '--blue', 4.5),
+    
+    # Non-text Graphical Outlines (3.0:1 requirement)
+    ('Ink Outline on Plate Body', '--ink', '--plate', 3.0),
+    ('Ink Outline on Amber Fill', '--ink', '--amber', 3.0),
 ]
 
 def run_tests():
     all_passed = True
     print("=" * 70)
-    print("WCAG 2.2 COLOR CONTRAST RATIO AUDIT")
+    print("WCAG 2.2 COLOR CONTRAST RATIO AUDIT (ADDENDUM A PALETTE)")
     print("=" * 70)
     
     for label, fg_key, bg_key, min_ratio in TEST_PAIRS:
@@ -80,7 +92,7 @@ def run_tests():
         status = "PASS" if passed else "FAIL"
         if not passed:
             all_passed = False
-        print(f"[{status}] {label:42} | {fg_hex} on {bg_hex} | Ratio: {ratio:5.2f}:1 (Req: {min_ratio}:1)")
+        print(f"[{status}] {label:38} | {fg_hex} on {bg_hex} | Ratio: {ratio:5.2f}:1 (Req: {min_ratio}:1)")
         
     print("=" * 70)
     if all_passed:

@@ -21,9 +21,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@AmruthaSwamina1">
 
+  <!-- Font Preloads -->
+  <link rel="preload" href="assets/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
   <!-- Stylesheets -->
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/label.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/print.css" media="print">
@@ -35,20 +41,46 @@
   <header class="site-header">
     <div class="container header-container">
       <a href="index.html" class="brand-link" aria-label="Molecular Neurodevelopment Lab Home">
-        <div class="brand-mark">MN</div>
+        <div class="mini-plate-mark" aria-hidden="true">
+          <svg class="mini-plate-svg" viewBox="0 0 44 32" width="44" height="32" role="img"><rect x="1" y="1" width="42" height="30" rx="4" fill="var(--plate)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="9" cy="9" r="4" fill="var(--blue)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="22" cy="9" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="35" cy="9" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="9" cy="23" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="22" cy="23" r="4" fill="var(--amber)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="35" cy="23" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/></svg>
+        </div>
         <div class="brand-text">
-          <span class="brand-title">Molecular Neurodevelopment Lab</span>
-          <span class="brand-subtitle">School of Biology · IISER Thiruvananthapuram</span>
+          <span class="brand-wordmark">Molecular Neurodevelopment Lab</span>
         </div>
       </a>
 
+      <!-- Desktop Navigation -->
       <nav class="nav-desktop" aria-label="Primary Navigation">
-        <a href="research.html" class="nav-link">Research</a>
-        <a href="people.html" class="nav-link">People</a>
-        <a href="publications.html" class="nav-link">Publications</a>
-        <a href="news.html" class="nav-link">News</a>
-        <a href="gallery.html" class="nav-link">Life in the Lab</a>
-        <a href="join.html" class="nav-link" aria-current="page">Join Us</a>
+        <a href="research.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A1</span>
+          <span class="well-nav-text">Research</span>
+        </a>
+        <a href="people.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A2</span>
+          <span class="well-nav-text">People</span>
+        </a>
+        <a href="publications.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A3</span>
+          <span class="well-nav-text">Publications</span>
+        </a>
+        <a href="news.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A4</span>
+          <span class="well-nav-text">News</span>
+        </a>
+        <a href="gallery.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A5</span>
+          <span class="well-nav-text">Life in the Lab</span>
+        </a>
+        <a href="join.html" class="well-nav-link" aria-current="page">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A6</span>
+          <span class="well-nav-text">Join Us</span>
+        </a>
       </nav>
 
       <button type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
@@ -60,111 +92,148 @@
   </header>
 
   <!-- Mobile Drawer -->
-  <div id="mobile-nav" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-    <a href="index.html" class="mobile-nav-link">Home</a>
-    <a href="research.html" class="mobile-nav-link">Research</a>
-    <a href="people.html" class="mobile-nav-link">People</a>
-    <a href="publications.html" class="mobile-nav-link">Publications</a>
-    <a href="news.html" class="mobile-nav-link">News</a>
-    <a href="gallery.html" class="mobile-nav-link">Life in the Lab</a>
-    <a href="join.html" class="mobile-nav-link" aria-current="page">Join Us</a>
+  <div id="mobile-nav" class="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <a href="research.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A1</span>
+      <span class="well-nav-text">Research</span>
+    </a>
+    <a href="people.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A2</span>
+      <span class="well-nav-text">People</span>
+    </a>
+    <a href="publications.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A3</span>
+      <span class="well-nav-text">Publications</span>
+    </a>
+    <a href="news.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A4</span>
+      <span class="well-nav-text">News</span>
+    </a>
+    <a href="gallery.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A5</span>
+      <span class="well-nav-text">Life in the Lab</span>
+    </a>
+    <a href="join.html" class="well-nav-link" aria-current="page">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A6</span>
+      <span class="well-nav-text">Join Us</span>
+    </a>
   </div>
 
   <main id="main-content">
-    <section class="section-ivory" style="padding-bottom:1rem;">
+    <section class="section-bench" style="padding-bottom: 2rem;">
       <div class="container">
-        <p class="mono-eyebrow" style="color:var(--accent);">Opportunities &amp; Contact</p>
-        <h1 style="margin-bottom:1.25rem;">Join Our Lab</h1>
-        <p class="lead-paragraph" style="max-width:var(--max-prose);">
-          The Molecular Neurodevelopment Lab is part of the School of Biology at IISER Thiruvananthapuram, located on a scenic campus surrounded by hills and in the lap of nature. We are a young group and welcome passionate researchers who think we can grow together.
+        <div class="section-marker">
+          <span class="tape tape-black tape-tilt-1">MNDL-06 / JOIN US</span>
+        </div>
+        <h1 style="margin-bottom: 1rem;">Opportunities &amp; Joining</h1>
+        <p class="lead-paragraph">
+          The Molecular Neurodevelopment Lab is part of the School of Biology at IISER Thiruvananthapuram, located on a campus surrounded by hills and in the lap of nature. We are a young group and welcome passionate researchers who think we can grow together.
         </p>
       </div>
     </section>
 
-    <!-- Positions Section -->
-    <section class="section-ivory" style="padding-top:1rem;">
+    <!-- Three Position Blocks -->
+    <section class="section-bench" style="padding-top: 1rem;">
       <div class="container">
-        <div class="positions-grid">
-          <!-- Postdoctoral Fellows -->
-          <article class="position-card">
-            <span class="mono-eyebrow" style="color:var(--accent-2); margin-bottom:0.5rem;">01. Postdoctoral</span>
-            <h3>Postdoctoral Fellows</h3>
-            <p>
-              Please send an updated CV along with a write-up describing your previous research background and why and how you would fit into the laboratory's research directions.
-            </p>
-            <p>
-              The lab is open to new areas if candidates propose exciting, coherent ideas. Candidates are strongly encouraged to apply for independent postdoctoral funding (e.g. DBT, SERB, or international fellowships).
-            </p>
-            <a href="mailto:amrutha.swaminathan@iisertvm.ac.in?subject=Postdoctoral%20Inquiry%20-%20MNDL" class="btn btn-outline btn-sm">
-              Inquire with CV →
-            </a>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+          <!-- Block 1: Postdoctoral Fellows -->
+          <article class="card" style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span class="tape tape-blue" style="margin-bottom: 0.75rem;">POSTDOCTORAL FELLOWS</span>
+              <h3 style="margin-top: 0.5rem; margin-bottom: 1rem; font-size: 1.4rem;">Postdoctoral Positions</h3>
+              <p style="font-size: 0.95rem; line-height: 1.6; color: var(--ink-muted); margin-bottom: 1rem;">
+                Please send an updated CV along with a write-up describing your previous research background and why and how you would fit into the laboratory's research directions.
+              </p>
+              <p style="font-size: 0.95rem; line-height: 1.6; color: var(--ink-muted);">
+                The lab is open to new areas if candidates propose exciting, coherent ideas. Candidates are strongly encouraged to apply for independent postdoctoral funding (e.g. DBT, SERB, or international fellowships).
+              </p>
+            </div>
+            <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed var(--rule);">
+              <a href="mailto:amrutha.swaminathan@iisertvm.ac.in?subject=Postdoctoral%20Inquiry%20-%20MNDL" class="tape tape-black" style="text-decoration: none; padding: 0.45rem 0.85rem; font-size: 0.82rem;">
+                Inquire with CV &rarr;
+              </a>
+            </div>
           </article>
 
-          <!-- Graduate Students -->
-          <article class="position-card">
-            <span class="mono-eyebrow" style="color:var(--accent-2); margin-bottom:0.5rem;">02. Doctoral</span>
-            <h3>PhD Candidates</h3>
-            <p>
-              PhD admission is conducted formally through the institutional <a href="https://www.iisertvm.ac.in/pages/phd_programme" target="_blank" rel="noopener noreferrer">IISER-TVM PhD Programme</a>.
-            </p>
-            <p>
-              National fellowships from CSIR, UGC, DBT, or ICMR greatly strengthen a candidature. Prospective students may get in touch before applying or prior to interviews, especially if you have relevant research skills and/or an independent fellowship.
-            </p>
-            <a href="https://www.iisertvm.ac.in/pages/phd_programme" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-              IISER-TVM PhD Portal ↗
-            </a>
+          <!-- Block 2: PhD Students -->
+          <article class="card" style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span class="tape tape-black" style="margin-bottom: 0.75rem;">PHD STUDENTS</span>
+              <h3 style="margin-top: 0.5rem; margin-bottom: 1rem; font-size: 1.4rem;">Doctoral Researchers</h3>
+              <p style="font-size: 0.95rem; line-height: 1.6; color: var(--ink-muted); margin-bottom: 1rem;">
+                PhD admission is conducted formally through the institutional <a href="https://www.iisertvm.ac.in/pages/phd_programme" target="_blank" rel="noopener">IISER-TVM PhD Programme</a>.
+              </p>
+              <p style="font-size: 0.95rem; line-height: 1.6; color: var(--ink-muted);">
+                National fellowships from CSIR, UGC, DBT, or ICMR greatly strengthen a candidature. Prospective students may get in touch before applying or prior to interviews, especially if you have relevant research skills and/or an independent fellowship.
+              </p>
+            </div>
+            <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed var(--rule);">
+              <a href="https://www.iisertvm.ac.in/pages/phd_programme" target="_blank" rel="noopener" class="tape tape-yellow" style="text-decoration: none; padding: 0.45rem 0.85rem; font-size: 0.82rem; color: #111 !important;">
+                IISER-TVM PhD Portal &rarr;
+              </a>
+            </div>
           </article>
 
-          <!-- Project Positions -->
-          <article class="position-card">
-            <span class="mono-eyebrow" style="color:var(--accent-2); margin-bottom:0.5rem;">03. Project</span>
-            <h3>Project Positions &amp; Interns</h3>
-            <p>
-              Interested candidates seeking major or minor project positions, MS thesis research, or summer internships can get in touch with Amrutha directly.
-            </p>
-            <p>
-              Please include a short statement describing your scientific background, research interests, and the timeline of your proposed project.
-            </p>
-            <a href="mailto:amrutha.swaminathan@iisertvm.ac.in?subject=Project%20Position%20Inquiry%20-%20MNDL" class="btn btn-outline btn-sm">
-              Contact Amrutha →
-            </a>
+          <!-- Block 3: Project Positions -->
+          <article class="card" style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span class="tape tape-clear" style="margin-bottom: 0.75rem;">PROJECT POSITIONS</span>
+              <h3 style="margin-top: 0.5rem; margin-bottom: 1rem; font-size: 1.4rem;">Project Students &amp; Interns</h3>
+              <p style="font-size: 0.95rem; line-height: 1.6; color: var(--ink-muted); margin-bottom: 1rem;">
+                Interested candidates seeking major or minor project positions, MS thesis research, or summer internships can get in touch with Amrutha directly.
+              </p>
+              <p style="font-size: 0.95rem; line-height: 1.6; color: var(--ink-muted);">
+                Please include a short statement describing your scientific background, research interests, and the timeline of your proposed project.
+              </p>
+            </div>
+            <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed var(--rule);">
+              <a href="mailto:amrutha.swaminathan@iisertvm.ac.in?subject=Project%20Position%20Inquiry%20-%20MNDL" class="tape tape-clear" style="text-decoration: none; padding: 0.45rem 0.85rem; font-size: 0.82rem;">
+                Contact Amrutha &rarr;
+              </a>
+            </div>
           </article>
         </div>
 
-        <!-- Campus Location Block -->
-        <div class="location-block">
+        <!-- Location & Contact Details -->
+        <div style="background-color: var(--bg-alt); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; align-items: start;">
           <div>
-            <span class="mono-eyebrow" style="color:var(--accent);">Campus Location</span>
-            <h3 style="margin-top:0.25rem; margin-bottom:1rem; font-size:1.75rem;">Where We Are</h3>
-            <p style="color:var(--text); line-height:1.65; margin-bottom:1rem;">
+            <span class="meta-label">Campus Location</span>
+            <h3 style="font-size: 1.6rem; margin-top: 0.35rem; margin-bottom: 1rem;">Where We Are</h3>
+            <p style="line-height: 1.6; margin-bottom: 1rem;">
               <strong>Molecular Neurodevelopment Lab</strong><br>
               Room B108, School of Biology<br>
               Indian Institute of Science Education and Research Thiruvananthapuram<br>
               Maruthamala PO, Vithura, Thiruvananthapuram 695551<br>
               Kerala, India
             </p>
-            <p style="font-size:0.95rem; color:var(--text-muted); margin-bottom:1.5rem;">
+            <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 1.5rem;">
               Set in the foothills of the Agasthyamalai Biosphere Reserve in southern Kerala.
             </p>
-            <a href="https://www.openstreetmap.org/search?query=IISER%20Thiruvananthapuram#map=16/8.6833/77.1450" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              Open Campus Location on OpenStreetMap ↗
+            <a href="https://www.openstreetmap.org/search?query=IISER%20Thiruvananthapuram#map=16/8.6833/77.1450" target="_blank" rel="noopener" class="tape tape-clear" style="text-decoration: none;">
+              Open Campus Location on OpenStreetMap &rarr;
             </a>
           </div>
 
-          <div style="background:#FFFFFF; border:1px solid var(--border); border-radius:var(--radius-sm); padding:2rem;">
-            <h4 style="font-size:1.2rem; margin-bottom:1rem; color:var(--text);">Direct Laboratory Contacts</h4>
-            <p style="margin-bottom:0.75rem;">
+          <div style="background: var(--well); border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: 1.5rem;">
+            <h4 style="font-size: 1.15rem; margin-bottom: 1rem;">Direct Contacts</h4>
+            <p style="margin-bottom: 0.75rem; font-size: 0.9rem;">
               <strong>Principal Investigator:</strong><br>
               Amrutha Swaminathan<br>
-              <a href="mailto:amrutha.swaminathan@iisertvm.ac.in" style="font-family:var(--font-mono); font-size:0.9rem;">amrutha.swaminathan@iisertvm.ac.in</a>
+              <a href="mailto:amrutha.swaminathan@iisertvm.ac.in" style="font-family: var(--font-mono); font-size: 0.85rem;">amrutha.swaminathan@iisertvm.ac.in</a>
             </p>
-            <p style="margin-bottom:0.75rem;">
+            <p style="margin-bottom: 0.75rem; font-size: 0.9rem;">
               <strong>PI Office Phone:</strong><br>
-              <span style="font-family:var(--font-mono); font-size:0.9rem;">+91-471-2778348</span>
+              <span style="font-family: var(--font-mono); font-size: 0.85rem;">+91-471-2778348</span>
             </p>
-            <p style="margin-bottom:0;">
+            <p style="margin-bottom: 0; font-size: 0.9rem;">
               <strong>Aquatics &amp; Lab Phone:</strong><br>
-              <span style="font-family:var(--font-mono); font-size:0.9rem;">+91-471-2778354</span>
+              <span style="font-family: var(--font-mono); font-size: 0.85rem;">+91-471-2778354</span>
             </p>
           </div>
         </div>
@@ -172,57 +241,63 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Site Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <div class="footer-brand-title">Molecular Neurodevelopment Lab</div>
+          <div class="footer-mini-plate" style="margin-bottom: 1rem;" aria-hidden="true"></div>
+          <p class="footer-brand-title">Molecular Neurodevelopment Lab</p>
           <p class="footer-tagline">"Understanding the contribution of molecules to behaviour and disease"</p>
-          <p>
-            School of Biology<br>
-            Indian Institute of Science Education and Research Thiruvananthapuram
+          <p style="font-size: 0.85rem; color: var(--on-dark-muted); line-height: 1.6;">
+            B108, Molecular Neurodevelopment Lab<br>
+            School of Biology, IISER Thiruvananthapuram<br>
+            Maruthamala PO, Vithura, Thiruvananthapuram 695551<br>
+            Kerala, India
           </p>
         </div>
 
         <div class="footer-col">
-          <h4>Laboratory Address</h4>
-          <p>
-            Room B108, School of Biology<br>
-            IISER Thiruvananthapuram<br>
-            Maruthamala PO, Vithura<br>
-            Thiruvananthapuram 695551, Kerala, India
-          </p>
-          <p style="margin-top:0.75rem;">
-            <strong>Email:</strong> <a href="mailto:amrutha.swaminathan@iisertvm.ac.in">amrutha.swaminathan@iisertvm.ac.in</a><br>
-            <strong>PI Phone:</strong> +91-471-2778348<br>
-            <strong>Lab Phone:</strong> +91-471-2778354
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Institutional Links</h4>
+          <h4>Directory Coordinates</h4>
           <ul class="footer-links">
-            <li><a href="https://biology.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">School of Biology ↗</a></li>
-            <li><a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">IISER Thiruvananthapuram ↗</a></li>
-            <li><a href="https://www.iisertvm.ac.in/pages/phd_programme" target="_blank" rel="noopener noreferrer">IISER-TVM PhD Programme ↗</a></li>
-            <li><a href="https://www.openstreetmap.org/search?query=IISER%20Thiruvananthapuram#map=16/8.6833/77.1450" target="_blank" rel="noopener noreferrer">Campus Map (OSM) ↗</a></li>
+            <li><a href="research.html">A1 · Research Programs</a></li>
+            <li><a href="people.html">A2 · Personnel & Alumni</a></li>
+            <li><a href="publications.html">A3 · Verified Publications</a></li>
+            <li><a href="news.html">A4 · Lab Dispatches</a></li>
+            <li><a href="gallery.html">A5 · Life in the Lab</a></li>
+            <li><a href="join.html">A6 · Opportunities & Contact</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Scholarly Profiles</h4>
+          <h4>Institutional Affiliations</h4>
           <ul class="footer-links">
-            <li><a href="https://scholar.google.com/citations?hl=en&user=fxPimXIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></li>
-            <li><a href="https://www.linkedin.com/in/amrutha-swaminathan-2b568717/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-            <li><a href="https://x.com/AmruthaSwamina1" target="_blank" rel="noopener noreferrer">X (Twitter) @AmruthaSwamina1 ↗</a></li>
+            <li><a href="https://biology.iisertvm.ac.in/" target="_blank" rel="noopener">School of Biology, IISER-TVM &rarr;</a></li>
+            <li><a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener">IISER Thiruvananthapuram &rarr;</a></li>
+            <li><a href="https://www.iisertvm.ac.in/pages/phd_programme" target="_blank" rel="noopener">IISER-TVM PhD Programme &rarr;</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact & Connect</h4>
+          <p style="margin-bottom: 0.5rem;">
+            <strong>Email:</strong> <a href="mailto:amrutha.swaminathan@iisertvm.ac.in" style="color: #8BB8E8;">amrutha.swaminathan@iisertvm.ac.in</a>
+          </p>
+          <p style="margin-bottom: 0.5rem; font-family: var(--font-mono); font-size: 0.8rem;">
+            <strong>Phone (PI):</strong> +91-471-2778348<br>
+            <strong>Phone (Lab):</strong> +91-471-2778354
+          </p>
+          <ul class="footer-links" style="margin-top: 1rem;">
+            <li><a href="https://scholar.google.com/citations?hl=en&user=fxPimXIAAAAJ" target="_blank" rel="noopener">Google Scholar Profile &rarr;</a></li>
+            <li><a href="https://www.linkedin.com/in/amrutha-swaminathan-2b568717/" target="_blank" rel="noopener">LinkedIn Profile &rarr;</a></li>
+            <li><a href="https://x.com/AmruthaSwamina1" target="_blank" rel="noopener">X / Twitter (@AmruthaSwamina1) &rarr;</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>© <span data-current-year>2026</span> Molecular Neurodevelopment Lab, IISER Thiruvananthapuram</div>
-        <div>Last updated: <time id="site-last-updated">2026-11-30</time></div>
+        <p>&copy; <span data-current-year>2026</span> Molecular Neurodevelopment Lab · IISER Thiruvananthapuram. All rights reserved.</p>
+        <p>Built with bench-instrument interface principles · Last updated: <span id="site-last-updated">November 2026</span></p>
       </div>
     </div>
   </footer>

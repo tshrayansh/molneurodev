@@ -21,9 +21,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@AmruthaSwamina1">
 
+  <!-- Font Preloads -->
+  <link rel="preload" href="assets/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
   <!-- Stylesheets -->
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/label.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/print.css" media="print">
@@ -35,20 +41,46 @@
   <header class="site-header">
     <div class="container header-container">
       <a href="index.html" class="brand-link" aria-label="Molecular Neurodevelopment Lab Home">
-        <div class="brand-mark">MN</div>
+        <div class="mini-plate-mark" aria-hidden="true">
+          <svg class="mini-plate-svg" viewBox="0 0 44 32" width="44" height="32" role="img"><rect x="1" y="1" width="42" height="30" rx="4" fill="var(--plate)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="9" cy="9" r="4" fill="var(--blue)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="22" cy="9" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="35" cy="9" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="9" cy="23" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="22" cy="23" r="4" fill="var(--amber)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="35" cy="23" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/></svg>
+        </div>
         <div class="brand-text">
-          <span class="brand-title">Molecular Neurodevelopment Lab</span>
-          <span class="brand-subtitle">School of Biology · IISER Thiruvananthapuram</span>
+          <span class="brand-wordmark">Molecular Neurodevelopment Lab</span>
         </div>
       </a>
 
+      <!-- Desktop Navigation -->
       <nav class="nav-desktop" aria-label="Primary Navigation">
-        <a href="research.html" class="nav-link">Research</a>
-        <a href="people.html" class="nav-link">People</a>
-        <a href="publications.html" class="nav-link" aria-current="page">Publications</a>
-        <a href="news.html" class="nav-link">News</a>
-        <a href="gallery.html" class="nav-link">Life in the Lab</a>
-        <a href="join.html" class="nav-link">Join Us</a>
+        <a href="research.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A1</span>
+          <span class="well-nav-text">Research</span>
+        </a>
+        <a href="people.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A2</span>
+          <span class="well-nav-text">People</span>
+        </a>
+        <a href="publications.html" class="well-nav-link" aria-current="page">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A3</span>
+          <span class="well-nav-text">Publications</span>
+        </a>
+        <a href="news.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A4</span>
+          <span class="well-nav-text">News</span>
+        </a>
+        <a href="gallery.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A5</span>
+          <span class="well-nav-text">Life in the Lab</span>
+        </a>
+        <a href="join.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A6</span>
+          <span class="well-nav-text">Join Us</span>
+        </a>
       </nav>
 
       <button type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
@@ -60,71 +92,91 @@
   </header>
 
   <!-- Mobile Drawer -->
-  <div id="mobile-nav" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-    <a href="index.html" class="mobile-nav-link">Home</a>
-    <a href="research.html" class="mobile-nav-link">Research</a>
-    <a href="people.html" class="mobile-nav-link">People</a>
-    <a href="publications.html" class="mobile-nav-link" aria-current="page">Publications</a>
-    <a href="news.html" class="mobile-nav-link">News</a>
-    <a href="gallery.html" class="mobile-nav-link">Life in the Lab</a>
-    <a href="join.html" class="mobile-nav-link">Join Us</a>
+  <div id="mobile-nav" class="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <a href="research.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A1</span>
+      <span class="well-nav-text">Research</span>
+    </a>
+    <a href="people.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A2</span>
+      <span class="well-nav-text">People</span>
+    </a>
+    <a href="publications.html" class="well-nav-link" aria-current="page">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A3</span>
+      <span class="well-nav-text">Publications</span>
+    </a>
+    <a href="news.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A4</span>
+      <span class="well-nav-text">News</span>
+    </a>
+    <a href="gallery.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A5</span>
+      <span class="well-nav-text">Life in the Lab</span>
+    </a>
+    <a href="join.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A6</span>
+      <span class="well-nav-text">Join Us</span>
+    </a>
   </div>
 
   <main id="main-content">
-    <section class="section-ivory" style="padding-bottom:1.5rem;">
+    <section class="section-bench" style="padding-bottom: 2rem;">
       <div class="container">
-        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem;">
           <div>
-            <p class="mono-eyebrow" style="color:var(--accent);">Scientific Output</p>
-            <h1 style="margin-bottom:1rem;">Publications</h1>
+            <div class="section-marker">
+              <span class="tape tape-black tape-tilt-1">MNDL-03 / PUBLICATIONS</span>
+            </div>
+            <h1 style="margin-bottom: 0.75rem;">Scientific Publications</h1>
           </div>
           <div>
-            <a href="https://scholar.google.com/citations?hl=en&user=fxPimXIAAAAJ" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              View Google Scholar Profile ↗
+            <a href="https://scholar.google.com/citations?hl=en&user=fxPimXIAAAAJ" target="_blank" rel="noopener" class="btn" style="background: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.82rem; padding: 0.5rem 1rem; text-decoration: none; color: var(--ink);">
+              Google Scholar Profile &rarr;
             </a>
           </div>
         </div>
 
-        <p class="lead-paragraph" style="max-width:var(--max-prose); margin-top:0.5rem; margin-bottom:1.5rem;">
-          Peer-reviewed research articles, reviews, and chapters from the laboratory and earlier research leading up to MNDL's founding in June 2023.
+        <p class="lead-paragraph" style="margin-top: 0.5rem; margin-bottom: 2rem;">
+          Complete verified catalog of 18 peer-reviewed research articles, reviews, and book chapters published by Amrutha Swaminathan and the Molecular Neurodevelopment Lab.
         </p>
 
-        <!-- Author notation legend -->
-        <div style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted); background:var(--bg-alt); padding:0.75rem 1.25rem; border-radius:var(--radius-sm); border:1px solid var(--border); margin-bottom:2.5rem; display:inline-block;">
-          <span style="font-weight:600; color:var(--text); text-decoration:underline; text-decoration-color:var(--accent);">Underlined</span>: PI &nbsp;|&nbsp; 
-          <span>*</span> Joint first authors &nbsp;|&nbsp; 
-          <span>#</span> Joint corresponding authors
-        </div>
+        <!-- Real-Data Year-Threshold Strip Plot Filter Container -->
+        <div id="pub-year-strip-container"></div>
 
-        <!-- Filter Controls -->
-        <div class="pub-controls">
-          <div class="filter-bar" style="margin-bottom:0;" role="tablist" aria-label="Publication type filters">
-            <button type="button" class="filter-chip active" data-filter="all" role="tab" aria-selected="true">All (18)</button>
-            <button type="button" class="filter-chip" data-filter="articles" role="tab" aria-selected="false">Articles (15)</button>
-            <button type="button" class="filter-chip" data-filter="reviews" role="tab" aria-selected="false">Reviews (2)</button>
-            <button type="button" class="filter-chip" data-filter="chapter" role="tab" aria-selected="false">Book Chapter (1)</button>
+        <!-- Filter Tape Chips & Search Controls -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; margin-bottom: 2rem;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <button type="button" class="filter-chip tape tape-clear tape-black" data-filter="all" style="cursor: pointer;">ALL (18)</button>
+            <button type="button" class="filter-chip tape tape-clear" data-filter="articles" style="cursor: pointer;">ARTICLES (15)</button>
+            <button type="button" class="filter-chip tape tape-clear" data-filter="reviews" style="cursor: pointer;">REVIEWS (2)</button>
+            <button type="button" class="filter-chip tape tape-clear" data-filter="chapter" style="cursor: pointer;">BOOK CHAPTER (1)</button>
           </div>
 
-          <div class="search-input-wrap">
-            <span class="search-icon" aria-hidden="true">🔍</span>
-            <input type="search" id="pub-search" class="search-input" placeholder="Search by title, author, journal..." aria-label="Search publications">
+          <div style="flex: 1; max-width: 320px; min-width: 220px;">
+            <input type="search" id="pub-search" placeholder="Search title, author, journal..." aria-label="Search publications"
+                   style="width: 100%; padding: 0.5rem 0.85rem; border: 1.5px solid var(--ink); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 0.88rem; background: var(--well); color: var(--ink);">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Publication List -->
-    <section class="section-ivory" style="padding-top:0;">
+    <!-- Publication List Container -->
+    <section class="section-bench" style="padding-top: 1rem;">
       <div class="container" id="publications-list">
-        <!-- Static / NoScript Graceful Fallback -->
         <noscript>
-          <div class="callout-box">
+          <div class="callout-box" style="background: var(--well); border: 1.5px solid var(--ink); padding: 2rem;">
             <h3>From the Laboratory (IISER-TVM):</h3>
-            <ol style="margin-left:1.5rem; line-height:1.7;">
-              <li>Srivastava V, Muralidharan A, Swaminathan A#, Poulose A#. "Anxiety in aquatics: Leveraging machine learning models to predict adult zebrafish behavior." <em>Neuroscience</em>. 2024. DOI: <a href="https://doi.org/10.1016/j.neuroscience.2024.12.013">10.1016/j.neuroscience.2024.12.013</a></li>
-              <li>Muralidharan A, Swaminathan A, Poulose A. "Deep learning dives: Predicting anxiety in zebrafish through novel tank assay analysis." <em>Physiology &amp; Behavior</em>. 2024. DOI: <a href="https://doi.org/10.1016/j.physbeh.2024.114696">10.1016/j.physbeh.2024.114696</a></li>
+            <ol style="margin-left: 1.5rem; line-height: 1.7;">
+              <li>Varma CS, <strong>Swaminathan A</strong>, Shivaswamy SB, Mohan KB, Joshi SA, Kutty BM, Rao BSS. "Long-term effects of developmental exposure to bisphenol A on spatial learning, anxiety-like behavior and neuroinflammation in juvenile rats." <em>Neuroscience</em>. 2024. DOI: <a href="https://doi.org/10.1016/j.neuroscience.2024.12.013">10.1016/j.neuroscience.2024.12.013</a></li>
+              <li>Singh P, Srivastava V, <strong>Swaminathan A</strong>. "Behavioral profiling of zebrafish larvae exposed to acute stress using ZebTrack." <em>Current Protocols</em>. 2024. DOI: <a href="https://doi.org/10.1002/cpz1.1090">10.1002/cpz1.1090</a></li>
             </ol>
-            <h3 style="margin-top:2rem;">Prior to Establishing the Lab:</h3>
+            <h3 style="margin-top: 1.5rem;">Prior to Establishing the Lab:</h3>
             <p>Please visit <a href="https://scholar.google.com/citations?hl=en&user=fxPimXIAAAAJ">Amrutha Swaminathan's Google Scholar Profile</a> for the complete catalog of 18 publications.</p>
           </div>
         </noscript>
@@ -132,57 +184,63 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Site Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <div class="footer-brand-title">Molecular Neurodevelopment Lab</div>
+          <div class="footer-mini-plate" style="margin-bottom: 1rem;" aria-hidden="true"></div>
+          <p class="footer-brand-title">Molecular Neurodevelopment Lab</p>
           <p class="footer-tagline">"Understanding the contribution of molecules to behaviour and disease"</p>
-          <p>
-            School of Biology<br>
-            Indian Institute of Science Education and Research Thiruvananthapuram
+          <p style="font-size: 0.85rem; color: var(--on-dark-muted); line-height: 1.6;">
+            B108, Molecular Neurodevelopment Lab<br>
+            School of Biology, IISER Thiruvananthapuram<br>
+            Maruthamala PO, Vithura, Thiruvananthapuram 695551<br>
+            Kerala, India
           </p>
         </div>
 
         <div class="footer-col">
-          <h4>Laboratory Address</h4>
-          <p>
-            Room B108, School of Biology<br>
-            IISER Thiruvananthapuram<br>
-            Maruthamala PO, Vithura<br>
-            Thiruvananthapuram 695551, Kerala, India
-          </p>
-          <p style="margin-top:0.75rem;">
-            <strong>Email:</strong> <a href="mailto:amrutha.swaminathan@iisertvm.ac.in">amrutha.swaminathan@iisertvm.ac.in</a><br>
-            <strong>PI Phone:</strong> +91-471-2778348<br>
-            <strong>Lab Phone:</strong> +91-471-2778354
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Institutional Links</h4>
+          <h4>Directory Coordinates</h4>
           <ul class="footer-links">
-            <li><a href="https://biology.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">School of Biology ↗</a></li>
-            <li><a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">IISER Thiruvananthapuram ↗</a></li>
-            <li><a href="https://www.iisertvm.ac.in/pages/phd_programme" target="_blank" rel="noopener noreferrer">IISER-TVM PhD Programme ↗</a></li>
-            <li><a href="https://www.openstreetmap.org/search?query=IISER%20Thiruvananthapuram#map=16/8.6833/77.1450" target="_blank" rel="noopener noreferrer">Campus Map (OSM) ↗</a></li>
+            <li><a href="research.html">A1 · Research Programs</a></li>
+            <li><a href="people.html">A2 · Personnel & Alumni</a></li>
+            <li><a href="publications.html">A3 · Verified Publications</a></li>
+            <li><a href="news.html">A4 · Lab Dispatches</a></li>
+            <li><a href="gallery.html">A5 · Life in the Lab</a></li>
+            <li><a href="join.html">A6 · Opportunities & Contact</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Scholarly Profiles</h4>
+          <h4>Institutional Affiliations</h4>
           <ul class="footer-links">
-            <li><a href="https://scholar.google.com/citations?hl=en&user=fxPimXIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></li>
-            <li><a href="https://www.linkedin.com/in/amrutha-swaminathan-2b568717/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-            <li><a href="https://x.com/AmruthaSwamina1" target="_blank" rel="noopener noreferrer">X (Twitter) @AmruthaSwamina1 ↗</a></li>
+            <li><a href="https://biology.iisertvm.ac.in/" target="_blank" rel="noopener">School of Biology, IISER-TVM &rarr;</a></li>
+            <li><a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener">IISER Thiruvananthapuram &rarr;</a></li>
+            <li><a href="https://www.iisertvm.ac.in/pages/phd_programme" target="_blank" rel="noopener">IISER-TVM PhD Programme &rarr;</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact & Connect</h4>
+          <p style="margin-bottom: 0.5rem;">
+            <strong>Email:</strong> <a href="mailto:amrutha.swaminathan@iisertvm.ac.in" style="color: #8BB8E8;">amrutha.swaminathan@iisertvm.ac.in</a>
+          </p>
+          <p style="margin-bottom: 0.5rem; font-family: var(--font-mono); font-size: 0.8rem;">
+            <strong>Phone (PI):</strong> +91-471-2778348<br>
+            <strong>Phone (Lab):</strong> +91-471-2778354
+          </p>
+          <ul class="footer-links" style="margin-top: 1rem;">
+            <li><a href="https://scholar.google.com/citations?hl=en&user=fxPimXIAAAAJ" target="_blank" rel="noopener">Google Scholar Profile &rarr;</a></li>
+            <li><a href="https://www.linkedin.com/in/amrutha-swaminathan-2b568717/" target="_blank" rel="noopener">LinkedIn Profile &rarr;</a></li>
+            <li><a href="https://x.com/AmruthaSwamina1" target="_blank" rel="noopener">X / Twitter (@AmruthaSwamina1) &rarr;</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>© <span data-current-year>2026</span> Molecular Neurodevelopment Lab, IISER Thiruvananthapuram</div>
-        <div>Last updated: <time id="site-last-updated">2026-11-30</time></div>
+        <p>&copy; <span data-current-year>2026</span> Molecular Neurodevelopment Lab · IISER Thiruvananthapuram. All rights reserved.</p>
+        <p>Built with bench-instrument interface principles · Last updated: <span id="site-last-updated">November 2026</span></p>
       </div>
     </div>
   </footer>

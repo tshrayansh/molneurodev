@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System & Instrument Component Styleguide | MNDL</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Favicons -->
+  <link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
+
+  <!-- Font Preloads -->
+  <link rel="preload" href="assets/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/label.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+
+  <style>
+    .sg-section {
+      padding-block: 3.5rem;
+      border-bottom: 2px dashed var(--rule);
+    }
+    .sg-header {
+      margin-bottom: 2rem;
+    }
+    .sg-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.25rem;
+    }
+    .sg-swatch {
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--well);
+    }
+    .sg-swatch-color {
+      height: 72px;
+      width: 100%;
+    }
+    .sg-swatch-info {
+      padding: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body data-page="styleguide">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="brand-link">
+        <div class="mini-plate-mark" aria-hidden="true"></div>
+        <div class="brand-text">
+          <span class="brand-wordmark">Molecular Neurodevelopment Lab</span>
+        </div>
+      </a>
+      <span class="tape tape-yellow">STYLEGUIDE / QA (NOINDEX)</span>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Introduction -->
+    <section class="sg-section">
+      <div class="container">
+        <div class="section-marker">
+          <span class="tape tape-black">ADDENDUM A: QA SPECIFICATION</span>
+        </div>
+        <h1>Instrument Interface Styleguide</h1>
+        <p class="lead-paragraph">
+          Visual quality assurance showcase of the four core instruments: <strong>PLATE</strong>, <strong>TRACE</strong>, <strong>THRESHOLD</strong>, and <strong>LABEL</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. Color System & Contrast -->
+    <section class="sg-section">
+      <div class="container">
+        <div class="sg-header">
+          <span class="meta-label">01. PALETTE &amp; CONTRAST RATIOS</span>
+          <h2>Color System</h2>
+          <p>Verified against WCAG 2.2 AA non-text (&ge;3:1) and text (&ge;4.5:1) standards.</p>
+        </div>
+
+        <div class="sg-swatch-grid">
+          <div class="sg-swatch">
+            <div class="sg-swatch-color" style="background-color: var(--blue);"></div>
+            <div class="sg-swatch-info">
+              <strong>--blue</strong><br>#1F5FA8<br><span class="tape tape-blue" style="font-size:0.65rem;">5.8:1 ON BG</span>
+            </div>
+          </div>
+
+          <div class="sg-swatch">
+            <div class="sg-swatch-color" style="background-color: var(--amber); border-bottom: 1.5px solid var(--ink);"></div>
+            <div class="sg-swatch-info">
+              <strong>--amber (fill)</strong><br>#E0A31B<br><span class="meta-label">INK OUTLINE</span>
+            </div>
+          </div>
+
+          <div class="sg-swatch">
+            <div class="sg-swatch-color" style="background-color: var(--amber-text);"></div>
+            <div class="sg-swatch-info">
+              <strong>--amber-text</strong><br>#8A6200<br><span class="tape tape-yellow" style="font-size:0.65rem;">5.1:1 ON BG</span>
+            </div>
+          </div>
+
+          <div class="sg-swatch">
+            <div class="sg-swatch-color" style="background-color: var(--bg); border-bottom: 1px solid var(--rule);"></div>
+            <div class="sg-swatch-info">
+              <strong>--bg (bench)</strong><br>#F7F6F2<br><span class="meta-label">BASE</span>
+            </div>
+          </div>
+
+          <div class="sg-swatch">
+            <div class="sg-swatch-color" style="background-color: var(--plate); border-bottom: 1px solid var(--rule);"></div>
+            <div class="sg-swatch-info">
+              <strong>--plate</strong><br>#E1E0D8<br><span class="meta-label">MICROPLATE</span>
+            </div>
+          </div>
+
+          <div class="sg-swatch">
+            <div class="sg-swatch-color" style="background-color: var(--well); border-bottom: 1px solid var(--rule);"></div>
+            <div class="sg-swatch-info">
+              <strong>--well</strong><br>#FBFAF7<br><span class="meta-label">WELL FILL</span>
+            </div>
+          </div>
+
+          <div class="sg-swatch">
+            <div class="sg-swatch-color" style="background-color: var(--ink);"></div>
+            <div class="sg-swatch-info">
+              <strong>--ink</strong><br>#14202B<br><span class="tape tape-black" style="font-size:0.65rem;">14.2:1 TEXT</span>
+            </div>
+          </div>
+
+          <div class="sg-swatch">
+            <div class="sg-swatch-color" style="background-color: var(--dark);"></div>
+            <div class="sg-swatch-info">
+              <strong>--dark</strong><br>#0E1A24<br><span class="meta-label">FOOTER BAND</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Typography Hierarchy -->
+    <section class="sg-section">
+      <div class="container">
+        <div class="sg-header">
+          <span class="meta-label">02. TYPOGRAPHIC SPECIFICATION</span>
+          <h2>Self-Hosted Typography</h2>
+        </div>
+
+        <div style="background: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem;">
+          <div>
+            <span class="meta-label">Display / Headline (Instrument Serif 400 &amp; Italic)</span>
+            <h1 style="margin-top: 0.25rem;">Understanding Molecules &amp; <em>Behaviour</em></h1>
+          </div>
+          <div>
+            <span class="meta-label">Section Heading H2 (Instrument Serif 400)</span>
+            <h2>Early Life Stress Resilience</h2>
+          </div>
+          <div>
+            <span class="meta-label">Subheading H3 (Inter 600, 1.3rem)</span>
+            <h3>Quantitative Locomotor Assays &amp; ZebTrack</h3>
+          </div>
+          <div>
+            <span class="meta-label">Body Text (Inter 400 / 18px / 1.65 line height)</span>
+            <p>
+              Developmental processes play a huge role in determining who we are. Small differences during development make a large contribution to individual uniqueness: temperament, reactivity, reflexes. Using a combination of larval, juvenile and adult zebrafish, the lab models different behaviours and examines the molecular processes that drive the establishment of behaviour.
+            </p>
+          </div>
+          <div>
+            <span class="meta-label">Coordinates, IDs, Metadata (IBM Plex Mono 400 &amp; 600 Uppercase, 0.06em tracking)</span>
+            <p style="font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase;">
+              MNDL-00 / B108 SCHOOL OF BIOLOGY / WELL A1 / 96-WELL ANSI/SLAS
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LABELS, TAPE & TUBE LABELS -->
+    <section class="sg-section">
+      <div class="container">
+        <div class="sg-header">
+          <span class="meta-label">03. COMPONENT: LABEL</span>
+          <h2>Lab Tape &amp; Tube Labels</h2>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+          <!-- Tape Variants -->
+          <div>
+            <h4>A. Tape Variants</h4>
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 1rem;">
+              <span class="tape tape-black">.tape-black</span>
+              <span class="tape tape-yellow">.tape-yellow</span>
+              <span class="tape tape-blue">.tape-blue</span>
+              <span class="tape tape-clear">.tape-clear</span>
+              <span class="tape tape-black tape-tilt-1">.tape-tilt-1 (-0.5deg)</span>
+              <span class="tape tape-yellow tape-tilt-2">.tape-tilt-2 (+0.6deg)</span>
+            </div>
+          </div>
+
+          <!-- Coordinate Chips -->
+          <div>
+            <h4>B. Plate Coordinate Chips</h4>
+            <div style="display: flex; gap: 1rem; align-items: center; margin-top: 1rem;">
+              <span class="coord-chip">A1</span>
+              <span class="coord-chip">B4</span>
+              <span class="coord-chip resilient">C7</span>
+              <span class="coord-chip susceptible">H12</span>
+            </div>
+          </div>
+
+          <!-- Tube Label -->
+          <div>
+            <h4>C. Sample Tube Label Card</h4>
+            <div style="max-width: 320px; margin-top: 1rem;">
+              <div class="tube-label">
+                <div class="tube-header">
+                  <span class="tube-id">MNDL-P01</span>
+                  <span class="tape tape-black">PHD RESEARCHER</span>
+                </div>
+                <div class="tube-body">
+                  <strong>Greeshma S</strong><br>
+                  Joined: August 2023<br>
+                  Focus: Early life stress &amp; candidate pathways
+                </div>
+                <div class="tube-footer">
+                  <span>SAMPLE ID: 23-GS-01</span>
+                  <span>STATUS: ACTIVE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PLATE COMPONENT VARIANTS -->
+    <section class="sg-section">
+      <div class="container">
+        <div class="sg-header">
+          <span class="meta-label">04. COMPONENT: PLATE</span>
+          <h2>Microplate Variants</h2>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+          <!-- Hero Plate -->
+          <div style="background: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.5rem;">
+            <h4>Hero 96-Well Plate</h4>
+            <div id="sg-hero-plate" style="margin-top: 1rem;"></div>
+          </div>
+
+          <!-- Empty Plate -->
+          <div style="background: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.5rem;">
+            <h4>Empty Plate (404 State)</h4>
+            <div id="sg-empty-plate" style="margin-top: 1rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TRACE / RASTER COMPONENT -->
+    <section class="sg-section">
+      <div class="container">
+        <div class="sg-header">
+          <span class="meta-label">05. COMPONENT: TRACE / RASTER</span>
+          <h2>Activity Rasters</h2>
+        </div>
+
+        <div>
+          <h4>A. Site Activity Raster (Real Data from JSON)</h4>
+          <div id="sg-site-raster" style="margin-top: 1rem;"></div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+          <h4>B. Explainer Raster (12 Simulated Animals)</h4>
+          <div id="sg-explainer-raster" style="margin-top: 1rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THRESHOLD COMPONENT -->
+    <section class="sg-section">
+      <div class="container">
+        <div class="sg-header">
+          <span class="meta-label">06. COMPONENT: THRESHOLD</span>
+          <h2>96-Dot Threshold Interactive Model</h2>
+          <p>Dual-view (Plate / Plot), shape &amp; color dual encoding, accessible slider, live announcements, and table view.</p>
+        </div>
+
+        <div id="sg-threshold-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>MNDL Design System &middot; Addendum A QA Styleguide</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module">
+    import { LabPlate } from './assets/js/plate.js';
+    import { LabRaster } from './assets/js/raster.js';
+    import { LabThreshold } from './assets/js/threshold.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Render Mini Plates
+      document.querySelectorAll('.mini-plate-mark').forEach(el => LabPlate.renderMiniPlate(el));
+
+      // 2. Render Hero Plate
+      const heroEl = document.getElementById('sg-hero-plate');
+      if (heroEl) LabPlate.renderHero(heroEl, { noAnimation: false });
+
+      // 3. Render Empty Plate
+      const emptyEl = document.getElementById('sg-empty-plate');
+      if (emptyEl) LabPlate.renderEmptyPlate(emptyEl, '/styleguide.html');
+
+      // 4. Render Rasters
+      const siteRasterEl = document.getElementById('sg-site-raster');
+      if (siteRasterEl) LabRaster.renderSiteActivity(siteRasterEl);
+
+      const explainerEl = document.getElementById('sg-explainer-raster');
+      if (explainerEl) LabRaster.renderExplainerRaster(explainerEl);
+
+      // 5. Render Threshold
+      const threshEl = document.getElementById('sg-threshold-wrap');
+      if (threshEl) new LabThreshold(threshEl);
+    });
+  </script>
+</body>
+</html>

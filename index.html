@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Molecular Neurodevelopment Lab | IISER Thiruvananthapuram</title>
-  <meta name="description" content="Molecular Neurodevelopment Lab (MNDL) at the School of Biology, IISER Thiruvananthapuram, India. Investigating the molecular basis of behaviour, stress resilience, and neurodevelopmental disorders using zebrafish.">
+  <meta name="description" content="Molecular Neurodevelopment Lab (MNDL), School of Biology, IISER Thiruvananthapuram. Understanding the contribution of molecules to behaviour and disease using zebrafish models.">
   <link rel="canonical" href="https://amruthaswaminathan.wixsite.com/molneurodev/">
 
   <!-- Favicons -->
@@ -22,13 +22,15 @@
   <meta name="twitter:site" content="@AmruthaSwamina1">
   <meta name="twitter:creator" content="@AmruthaSwamina1">
 
-  <!-- Font Preloads -->
-  <link rel="preload" href="assets/fonts/newsreader-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Self-Hosted Font Preloads -->
+  <link rel="preload" href="assets/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/label.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/print.css" media="print">
@@ -72,28 +74,54 @@
 <body data-page="home">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Header -->
+  <!-- Header (Sticky, 64px, Mini Plate mark + Wordmark + 6 Well-Links) -->
   <header class="site-header">
     <div class="container header-container">
       <a href="index.html" class="brand-link" aria-label="Molecular Neurodevelopment Lab Home">
-        <div class="brand-mark">MN</div>
+        <div class="mini-plate-mark" aria-hidden="true">
+          <!-- Mini plate SVG rendered via JS / fallback -->
+          <svg class="mini-plate-svg" viewBox="0 0 44 32" width="44" height="32" role="img"><rect x="1" y="1" width="42" height="30" rx="4" fill="var(--plate)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="9" cy="9" r="4" fill="var(--blue)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="22" cy="9" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="35" cy="9" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="9" cy="23" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="22" cy="23" r="4" fill="var(--amber)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="35" cy="23" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/></svg>
+        </div>
         <div class="brand-text">
-          <span class="brand-title">Molecular Neurodevelopment Lab</span>
-          <span class="brand-subtitle">School of Biology · IISER Thiruvananthapuram</span>
+          <span class="brand-wordmark">Molecular Neurodevelopment Lab</span>
         </div>
       </a>
 
-      <!-- Desktop Navigation -->
+      <!-- Desktop Navigation: 6 Well-Links -->
       <nav class="nav-desktop" aria-label="Primary Navigation">
-        <a href="research.html" class="nav-link">Research</a>
-        <a href="people.html" class="nav-link">People</a>
-        <a href="publications.html" class="nav-link">Publications</a>
-        <a href="news.html" class="nav-link">News</a>
-        <a href="gallery.html" class="nav-link">Life in the Lab</a>
-        <a href="join.html" class="nav-link">Join Us</a>
+        <a href="research.html" class="well-nav-link" data-nav="A1">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A1</span>
+          <span class="well-nav-text">Research</span>
+        </a>
+        <a href="people.html" class="well-nav-link" data-nav="A2">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A2</span>
+          <span class="well-nav-text">People</span>
+        </a>
+        <a href="publications.html" class="well-nav-link" data-nav="A3">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A3</span>
+          <span class="well-nav-text">Publications</span>
+        </a>
+        <a href="news.html" class="well-nav-link" data-nav="A4">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A4</span>
+          <span class="well-nav-text">News</span>
+        </a>
+        <a href="gallery.html" class="well-nav-link" data-nav="A5">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A5</span>
+          <span class="well-nav-text">Life in the Lab</span>
+        </a>
+        <a href="join.html" class="well-nav-link" data-nav="A6">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A6</span>
+          <span class="well-nav-text">Join Us</span>
+        </a>
       </nav>
 
-      <!-- Mobile Menu Toggle Button -->
+      <!-- Mobile Hamburger Menu Button -->
       <button type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
         <span></span>
         <span></span>
@@ -102,385 +130,418 @@
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
-  <div id="mobile-nav" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-    <a href="index.html" class="mobile-nav-link" aria-current="page">Home</a>
-    <a href="research.html" class="mobile-nav-link">Research</a>
-    <a href="people.html" class="mobile-nav-link">People</a>
-    <a href="publications.html" class="mobile-nav-link">Publications</a>
-    <a href="news.html" class="mobile-nav-link">News</a>
-    <a href="gallery.html" class="mobile-nav-link">Life in the Lab</a>
-    <a href="join.html" class="mobile-nav-link">Join Us</a>
+  <!-- Mobile Navigation Panel -->
+  <div id="mobile-nav" class="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <a href="research.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A1</span>
+      <span class="well-nav-text">Research</span>
+    </a>
+    <a href="people.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A2</span>
+      <span class="well-nav-text">People</span>
+    </a>
+    <a href="publications.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A3</span>
+      <span class="well-nav-text">Publications</span>
+    </a>
+    <a href="news.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A4</span>
+      <span class="well-nav-text">News</span>
+    </a>
+    <a href="gallery.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A5</span>
+      <span class="well-nav-text">Life in the Lab</span>
+    </a>
+    <a href="join.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A6</span>
+      <span class="well-nav-text">Join Us</span>
+    </a>
   </div>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero-home">
-      <div class="container hero-content">
-        <p class="mono-eyebrow hero-eyebrow">School of Biology · IISER Thiruvananthapuram</p>
-        <h1 class="hero-title">Molecular Neurodevelopment Lab</h1>
-        <p class="hero-subhead">Understanding the contribution of molecules to behaviour and disease</p>
-        <div class="hero-ctas">
-          <a href="research.html" class="btn btn-light">Our research →</a>
-          <a href="join.html" class="btn btn-outline-light">Join the lab</a>
+    <!-- Hero Section (Light, No Dark Band, Two Columns on Desktop) -->
+    <section class="section-bench hero-bench">
+      <div class="container hero-grid-wrap">
+        <div class="hero-left-col">
+          <div class="section-marker">
+            <span class="tape tape-black tape-tilt-1">MNDL-00 / SCHOOL OF BIOLOGY / IISER THIRUVANANTHAPURAM</span>
+          </div>
+          <h1 class="hero-heading">Understanding the contribution of molecules to behaviour and disease</h1>
+          <p class="lead-paragraph">
+            Developmental processes play a huge role in determining who we are. Small differences during development make a large contribution to individual uniqueness: temperament, reactivity, reflexes. Using a combination of larval, juvenile and adult zebrafish, the lab models different behaviours and examines the molecular processes that drive the establishment of behaviour. Conversely, severe defects in development lead to disease or premature death. Using zebrafish embryos, which develop externally, the lab studies what goes wrong in neurodevelopmental disorders at the genetic, molecular and cellular levels.
+          </p>
+
+          <!-- Navigation Index Links (A1 - A6) -->
+          <div class="hero-index-list" role="navigation" aria-label="Microplate Directory Index">
+            <a href="research.html" class="hero-index-card" data-hero-nav="A1">
+              <span class="coord-chip">A1</span>
+              <div>
+                <div class="hero-index-title">Research</div>
+                <div class="hero-index-sub">Stress & Disorders</div>
+              </div>
+            </a>
+            <a href="people.html" class="hero-index-card" data-hero-nav="A2">
+              <span class="coord-chip">A2</span>
+              <div>
+                <div class="hero-index-title">People</div>
+                <div class="hero-index-sub">Team & Alumni</div>
+              </div>
+            </a>
+            <a href="publications.html" class="hero-index-card" data-hero-nav="A3">
+              <span class="coord-chip">A3</span>
+              <div>
+                <div class="hero-index-title">Publications</div>
+                <div class="hero-index-sub">18 Verified Papers</div>
+              </div>
+            </a>
+            <a href="news.html" class="hero-index-card" data-hero-nav="A4">
+              <span class="coord-chip">A4</span>
+              <div>
+                <div class="hero-index-title">News</div>
+                <div class="hero-index-sub">37 Lab Dispatches</div>
+              </div>
+            </a>
+            <a href="gallery.html" class="hero-index-card" data-hero-nav="A5">
+              <span class="coord-chip">A5</span>
+              <div>
+                <div class="hero-index-title">Life in the Lab</div>
+                <div class="hero-index-sub">Events & Community</div>
+              </div>
+            </a>
+            <a href="join.html" class="hero-index-card" data-hero-nav="A6">
+              <span class="coord-chip">A6</span>
+              <div>
+                <div class="hero-index-title">Join Us</div>
+                <div class="hero-index-sub">PhD, Fellow, Project</div>
+              </div>
+            </a>
+          </div>
         </div>
-        <p class="hero-summary">
-          We investigate how developmental processes sculpt individuality in behaviour and how genetic and chromatin disruptions lead to neurodevelopmental disorders, using zebrafish across embryonic, larval, juvenile, and adult stages.
-        </p>
+
+        <div class="hero-right-col">
+          <div id="hero-plate-container" class="hero-plate-container">
+            <!-- Accessible Static Fallback SVG -->
+            <svg class="lab-plate-svg hero-plate" viewBox="0 0 640 440" role="img" aria-label="96-well microplate navigation index">
+              <rect x="10" y="10" width="620" height="420" rx="14" fill="var(--plate)" stroke="var(--ink)" stroke-width="1.5" />
+              <text x="320" y="220" text-anchor="middle" font-family="var(--font-mono)" font-size="14" fill="var(--ink)">96-WELL MICROPLATE INDEX</text>
+            </svg>
+          </div>
+          <p class="meta-label" style="text-align: center; margin-top: 0.5rem;">
+            96-well microplate index · Select wells A1–A6 to navigate sections
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- "What we ask" Section -->
-    <section class="section-ivory">
+    <!-- Interactive Resilience Threshold Section -->
+    <section class="section-bench" id="stress-resilience">
       <div class="container">
-        <p class="mono-eyebrow" style="color:var(--accent);">Scientific Questions</p>
-        <h2 style="margin-bottom: 2rem;">What We Ask</h2>
-        
-        <div class="what-we-ask-grid">
-          <div class="ask-col card" style="padding: 2.25rem;">
-            <h3>Individual Differences & Behaviour</h3>
-            <p>
-              Developmental processes play a huge role in determining who we are. Small differences during development make a large contribution to individual uniqueness: temperament, reactivity, reflexes. Using a combination of larval, juvenile and adult zebrafish, the lab models different behaviours and examines the molecular processes that drive the establishment of behaviour.
-            </p>
-          </div>
-          <div class="ask-col card" style="padding: 2.25rem;">
-            <h3>Neurodevelopmental Disorders</h3>
-            <p>
-              Conversely, severe defects in development lead to disease or premature death. Using zebrafish embryos, which develop externally, the lab studies what goes wrong in neurodevelopmental disorders at the genetic, molecular and cellular levels.
-            </p>
-          </div>
+        <div class="section-marker">
+          <span class="tape tape-blue">MNDL-00.1 / BEHAVIOURAL THRESHOLD MODEL</span>
         </div>
+        <h2>Early Life Stress Resilience</h2>
+        <p style="max-width: 70ch; margin-bottom: 1.5rem;">
+          Individuals respond differently to stress: some recover quickly and efficiently (resilient), others take longer (susceptible). Below, explore how a recovery threshold separates individual behavioural scores.
+        </p>
+
+        <!-- Threshold Interactive Widget (Container) -->
+        <div id="home-threshold-container"></div>
       </div>
     </section>
 
-    <div class="container"><hr class="zebra-divider"></div>
+    <!-- Site Activity Trace Section (Raster Plot) -->
+    <section class="section-bench-alt">
+      <div class="container">
+        <div class="section-marker">
+          <span class="tape tape-black">MNDL-00.2 / SITE ACTIVITY TRACE</span>
+        </div>
+        <h2>Laboratory Timeline & Activity</h2>
+        <p style="max-width: 70ch; margin-bottom: 1.5rem;">
+          Real activity recorded across the lab from its founding in June 2023 to the present. Each vertical tick marks a verified lab event, paper, arrival, or news announcement.
+        </p>
+
+        <!-- Raster Component Container -->
+        <div id="home-raster-container"></div>
+      </div>
+    </section>
 
     <!-- Research Themes Section -->
-    <section class="section-ivory" style="padding-top:1rem;">
+    <section class="section-bench" id="themes">
       <div class="container">
-        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1rem; flex-wrap:wrap; gap:1rem;">
-          <div>
-            <p class="mono-eyebrow" style="color:var(--accent-2);">Core Programs</p>
-            <h2>Research Themes</h2>
-          </div>
-          <a href="research.html" style="font-family:var(--font-mono); font-size:0.875rem; text-transform:uppercase;">View full research overview →</a>
+        <div class="section-marker">
+          <span class="tape tape-yellow">MNDL-00.3 / CORE RESEARCH PROGRAMS</span>
         </div>
+        <h2>Research Themes</h2>
+        <p style="max-width: 70ch; margin-bottom: 2.5rem;">
+          Using zebrafish models, we examine the molecular processes that drive the establishment of behaviour and disease:
+        </p>
 
-        <div class="themes-grid">
+        <div class="themes-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
           <!-- Theme 1 -->
-          <a href="research.html#stress-resilience" class="theme-card">
-            <div>
-              <span class="mono-eyebrow theme-card-eyebrow">Theme 01</span>
-              <h3>Early Life Stress Resilience</h3>
-              <p>
-                Individuals respond differently to stress; some recover quickly and efficiently (resilient), others take longer (susceptible). One of our first goals is to study the effect of candidate pathways, identified through transcriptomic analysis, on early life stress resilience: whether and how different pathways bring about these behavioural differences.
-              </p>
+          <article class="card theme-card" style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column;">
+            <div style="background-color: var(--plate); border-bottom: 1.5px solid var(--ink); padding: 1.5rem; text-align: center;">
+              <picture>
+                <source srcset="assets/img/research/stress-resilience/stressres-720.webp 720w, assets/img/research/stress-resilience/stressres-1200.webp 1200w" type="image/webp">
+                <img src="assets/img/research/stress-resilience/stressres.png" alt="Early life stress resilience transcriptomic and behavioural paradigm illustration" style="max-height: 200px; margin-inline: auto;" loading="lazy">
+              </picture>
+              <span class="meta-label" style="display: block; margin-top: 0.5rem; font-size: 0.7rem;">Images created using BioRender</span>
             </div>
-            <span class="theme-card-arrow">Read program details →</span>
-          </a>
+            <div style="padding: 1.75rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <span class="tape tape-blue" style="margin-bottom: 0.5rem;">THEME 01</span>
+                <h3 style="margin-top: 0.5rem; margin-bottom: 0.75rem;">Early Life Stress Resilience</h3>
+                <p style="font-size: 0.95rem; color: var(--ink-muted); line-height: 1.6;">
+                  Individuals respond differently to stress; some recover quickly and efficiently (resilient), others take longer (susceptible). One of the lab's first goals is to study the effect of candidate pathways, identified through transcriptomic analysis, on early life stress resilience: whether and how different pathways bring about these behavioural differences.
+                </p>
+              </div>
+              <a href="research.html#stress-resilience" style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600;">Explore Theme 01 &rarr;</a>
+            </div>
+          </article>
 
           <!-- Theme 2 -->
-          <a href="research.html#neurodevelopmental-disorders" class="theme-card">
-            <div>
-              <span class="mono-eyebrow theme-card-eyebrow">Theme 02</span>
-              <h3>Neurodevelopmental Disorders</h3>
-              <p>
-                A large fraction of neurological disorders stem from defective neurodevelopment. While ion channels are well studied, processes such as gene expression and chromatin regulation remain less understood. We generate and utilise zebrafish mutants of key factors involved in gene expression and regulation to understand their contribution to disease.
-              </p>
+          <article class="card theme-card" style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column;">
+            <div style="background-color: var(--plate); border-bottom: 1.5px solid var(--ink); padding: 1.5rem; text-align: center;">
+              <picture>
+                <source srcset="assets/img/research/neurodevelopmental-disorders/epilepsy-720.webp 720w, assets/img/research/neurodevelopmental-disorders/epilepsy-1200.webp 1200w" type="image/webp">
+                <img src="assets/img/research/neurodevelopmental-disorders/epilepsy.png" alt="Epilepsy and neurodevelopmental disorders gene regulation model illustration" style="max-height: 200px; margin-inline: auto;" loading="lazy">
+              </picture>
+              <span class="meta-label" style="display: block; margin-top: 0.5rem; font-size: 0.7rem;">Images created using BioRender</span>
             </div>
-            <span class="theme-card-arrow">Read program details →</span>
-          </a>
+            <div style="padding: 1.75rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <span class="tape tape-black" style="margin-bottom: 0.5rem;">THEME 02</span>
+                <h3 style="margin-top: 0.5rem; margin-bottom: 0.75rem;">Neurodevelopmental Disorders</h3>
+                <p style="font-size: 0.95rem; color: var(--ink-muted); line-height: 1.6;">
+                  A large fraction of neurological disorders stem from defective neurodevelopment. While ion channels have been extensively studied, processes like gene expression and chromatin regulation remain poorly understood. We study zebrafish mutants of key gene regulation factors to understand their contribution to disease.
+                </p>
+              </div>
+              <a href="research.html#neurodevelopmental-disorders" style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600;">Explore Theme 02 &rarr;</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Model System Strip -->
-    <section class="model-strip">
+    <section class="section-bench-alt">
       <div class="container">
-        <p class="mono-eyebrow" style="color:var(--accent);">Biological Model</p>
-        <h2>Model System: Zebrafish (Danio rerio)</h2>
-        <p style="margin-top:0.5rem; color:var(--text-muted); max-width:65ch;">
+        <div class="section-marker">
+          <span class="tape tape-clear">MNDL-00.4 / MODEL ORGANISM</span>
+        </div>
+        <h2>Model System: Zebrafish (<em>Danio rerio</em>)</h2>
+        <p style="max-width: 70ch; margin-bottom: 2rem;">
           We utilise zebrafish across four key developmental milestones to probe neural circuitry, behavioural establishment, and disease mechanisms:
         </p>
 
-        <div class="model-strip-grid">
-          <div class="model-stage-card">
-            <span class="meta-label">Stage 01</span>
-            <h4>Embryo</h4>
-            <p>External development allows direct in vivo observation and early genetic, molecular, and cellular analysis of disorder pathways.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;">
+          <div style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.5rem;">
+            <span class="meta-label">STAGE 01</span>
+            <h4 style="margin-top: 0.5rem; margin-bottom: 0.5rem;">Embryo</h4>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.5;">External development allows direct in vivo observation and early genetic, molecular, and cellular analysis of disorder pathways.</p>
           </div>
-          <div class="model-stage-card">
-            <span class="meta-label">Stage 02</span>
-            <h4>Larva</h4>
-            <p>Optically transparent and accessible for circuit-level behavioural tracking and acute stress response assays.</p>
+          <div style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.5rem;">
+            <span class="meta-label">STAGE 02</span>
+            <h4 style="margin-top: 0.5rem; margin-bottom: 0.5rem;">Larva</h4>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.5;">Optically transparent and accessible for circuit-level behavioural tracking and acute stress response assays.</p>
           </div>
-          <div class="model-stage-card">
-            <span class="meta-label">Stage 03</span>
-            <h4>Juvenile</h4>
-            <p>Intermediate developmental transitions where individual differences in reactivity and stress coping become established.</p>
+          <div style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.5rem;">
+            <span class="meta-label">STAGE 03</span>
+            <h4 style="margin-top: 0.5rem; margin-bottom: 0.5rem;">Juvenile</h4>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.5;">Intermediate developmental transitions where individual differences in reactivity and stress coping become established.</p>
           </div>
-          <div class="model-stage-card">
-            <span class="meta-label">Stage 04</span>
-            <h4>Adult</h4>
-            <p>Complex temperament, anxiety-like responses, reflex paradigms, and lifelong behavioural profiling in established housing systems.</p>
+          <div style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.5rem;">
+            <span class="meta-label">STAGE 04</span>
+            <h4 style="margin-top: 0.5rem; margin-bottom: 0.5rem;">Adult</h4>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); line-height: 1.5;">Complex temperament, anxiety-like responses, reflex paradigms, and lifelong behavioural profiling in housing systems.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Latest News Teaser -->
-    <section class="section-ivory">
-      <div class="container">
-        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;">
-          <div>
-            <p class="mono-eyebrow" style="color:var(--accent);">Dispatches</p>
-            <h2>Latest News</h2>
-          </div>
-          <a href="news.html" style="font-family:var(--font-mono); font-size:0.875rem; text-transform:uppercase;">All 37 announcements & archive →</a>
-        </div>
-
-        <div id="home-latest-news" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.75rem;">
-          <!-- Fallback noscript / loading content -->
-          <article class="card">
-            <div class="card-content">
-              <span class="meta-label">2026-10 · Talk</span>
-              <p style="margin-block:0.5rem;">Vartika presents her work at the No Garland Neuroscience conference at IISER Mohali and NABI.</p>
-              <a href="news.html">View News →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-content">
-              <span class="meta-label">2026-10 · Conference</span>
-              <p style="margin-block:0.5rem;">Lab presents at the Annual Meeting of the Indian Academy of Neurosciences (IAN). Vartika receives the IAN travel grant award.</p>
-              <a href="news.html">View News →</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-content">
-              <span class="meta-label">2026-10 · Talk</span>
-              <p style="margin-block:0.5rem;">Amrutha speaks about our research at SCIS, Jawaharlal Nehru University (JNU), New Delhi.</p>
-              <a href="news.html">View News →</a>
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
     <!-- Selected Publications Section -->
-    <section class="section-sage">
+    <section class="section-bench">
       <div class="container">
-        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
           <div>
-            <p class="mono-eyebrow" style="color:var(--accent-2);">Recent Scholarship</p>
-            <h2>Selected Publications</h2>
+            <div class="section-marker">
+              <span class="tape tape-black">MNDL-00.5 / SELECTED PUBLICATIONS</span>
+            </div>
+            <h2>Key Scientific Papers</h2>
           </div>
-          <div style="display:flex; gap:1.5rem;">
-            <a href="publications.html" style="font-family:var(--font-mono); font-size:0.875rem; text-transform:uppercase;">All 18 publications →</a>
-            <a href="https://scholar.google.com/citations?hl=en&user=fxPimXIAAAAJ" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono); font-size:0.875rem; text-transform:uppercase;">Scholar ↗</a>
-          </div>
+          <a href="publications.html" style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">View all 18 papers with threshold filter &rarr;</a>
         </div>
 
-        <div class="card" style="background:#FFFFFF; padding:2rem;">
-          <!-- Paper 1 -->
-          <article class="pub-item" style="padding-top:0;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;">
-              <h3 class="pub-title">Anxiety in aquatics: Leveraging machine learning models to predict adult zebrafish behavior.</h3>
-              <span class="pub-badge-lab">MNDL 2024</span>
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <!-- Paper 1 (2024 Neuroscience) -->
+          <article class="card" style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <span class="meta-label">2024 · RESEARCH ARTICLE</span>
+              <span class="tape tape-clear">NEUROSCIENCE</span>
             </div>
-            <div class="pub-authors">Srivastava V, Muralidharan A, <span class="pub-author-pi">Swaminathan A#</span>, Poulose A#</div>
-            <div class="pub-meta">
-              <span class="pub-journal">Neuroscience</span> · <span>2024</span>
-            </div>
-            <div class="pub-actions">
-              <a href="https://doi.org/10.1016/j.neuroscience.2024.12.013" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">DOI ↗</a>
-              <a href="https://ibro.org/ai-machine-learning-zebrafish-anxiety-behavior-study/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color:var(--accent-2); color:var(--accent-2);">★ IBRO Feature ↗</a>
-              <a href="https://researchmatters.in/news/fishy-feelings-how-ai-helping-us-understand-anxiety-fish" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color:var(--accent-2); color:var(--accent-2);">★ Research Matters ↗</a>
+            <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Long-term effects of developmental exposure to bisphenol A on spatial learning, anxiety-like behavior and neuroinflammation in juvenile rats</h4>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 0.75rem;">
+              C.S. Varma, <strong>A. Swaminathan</strong>, S.B. Shivaswamy, K.B. Mohan, S.A. Joshi, B.M. Kutty, B.S.S. Rao
+            </p>
+            <div style="display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.78rem;">
+              <a href="https://doi.org/10.1016/j.neuroscience.2024.12.013" target="_blank" rel="noopener">DOI: 10.1016/j.neuroscience.2024.12.013</a>
             </div>
           </article>
 
-          <!-- Paper 2 -->
-          <article class="pub-item">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;">
-              <h3 class="pub-title">Deep learning dives: Predicting anxiety in zebrafish through novel tank assay analysis.</h3>
-              <span class="pub-badge-lab">MNDL 2024</span>
+          <!-- Paper 2 (2024 Curr Protoc) -->
+          <article class="card" style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <span class="meta-label">2024 · METHOD / PROTOCOL</span>
+              <span class="tape tape-clear">CURRENT PROTOCOLS</span>
             </div>
-            <div class="pub-authors">Muralidharan A, <span class="pub-author-pi">Swaminathan A</span>, Poulose A</div>
-            <div class="pub-meta">
-              <span class="pub-journal">Physiology & Behavior</span> · <span>2024</span>
-            </div>
-            <div class="pub-actions">
-              <a href="https://doi.org/10.1016/j.physbeh.2024.114696" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">DOI ↗</a>
+            <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Behavioral profiling of zebrafish larvae exposed to acute stress using ZebTrack</h4>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 0.75rem;">
+              P. Singh, V. Srivastava, <strong>A. Swaminathan</strong>
+            </p>
+            <div style="display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.78rem;">
+              <a href="https://doi.org/10.1002/cpz1.1090" target="_blank" rel="noopener">DOI: 10.1002/cpz1.1090</a>
             </div>
           </article>
 
-          <!-- Paper 3 -->
-          <article class="pub-item" style="border-bottom:none; padding-bottom:0;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;">
-              <h3 class="pub-title">Stress resilience is established during development and is regulated by complement factors.</h3>
-              <span class="meta-label" style="font-size:0.75rem;">Foundational</span>
+          <!-- Paper 3 (2023 Cell Reports) -->
+          <article class="card" style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <span class="meta-label">2023 · RESEARCH ARTICLE</span>
+              <span class="tape tape-blue">CELL REPORTS</span>
             </div>
-            <div class="pub-authors"><span class="pub-author-pi">Swaminathan A#</span>, Gliksberg M, Anbalagan S, Wigoda N, Levkowitz G#</div>
-            <div class="pub-meta">
-              <span class="pub-journal">Cell Rep</span> · <span>2023; 42(1):111973</span>
-            </div>
-            <div class="pub-actions">
-              <a href="https://scholar.google.com/scholar?q=Stress+resilience+is+established+during+development+and+is+regulated+by+complement+factors" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Scholar ↗</a>
-              <a href="https://lnkd.in/dp6sJUGC" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="border-color:var(--accent-2); color:var(--accent-2);">★ Highlight ↗</a>
+            <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">A developmental switch in habituation reveals divergent neurodevelopmental trajectories</h4>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 0.75rem;">
+              <strong>A. Swaminathan</strong>, M.A. Wolman
+            </p>
+            <div style="display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.78rem;">
+              <a href="https://doi.org/10.1016/j.celrep.2023.112100" target="_blank" rel="noopener">DOI: 10.1016/j.celrep.2023.112100</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- People Snapshot Section -->
-    <section class="section-ivory">
+    <!-- Latest News Teaser -->
+    <section class="section-bench-alt">
       <div class="container">
-        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
           <div>
-            <p class="mono-eyebrow" style="color:var(--accent);">The Group</p>
-            <h2>People Snapshot</h2>
+            <div class="section-marker">
+              <span class="tape tape-black">MNDL-00.6 / DISPATCHES</span>
+            </div>
+            <h2>Latest Lab News</h2>
           </div>
-          <a href="people.html" style="font-family:var(--font-mono); font-size:0.875rem; text-transform:uppercase;">Meet all lab members & alumni →</a>
+          <a href="news.html" style="font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase;">All 37 announcements & archive &rarr;</a>
         </div>
 
-        <p class="lead-paragraph" style="margin-bottom:2rem; max-width:70ch;">
-          Led by <strong>Amrutha Swaminathan</strong> (Principal Investigator), MNDL is a young group founded in June 2023 comprising doctoral researchers, a DBT BioCARe fellow, project students, and undergraduate interns.
-        </p>
-
-        <!-- Horizontal Portrait Rail -->
-        <div class="team-snapshot-rail" aria-label="Team members rail">
-          <a href="people.html#amrutha-swaminathan" class="team-snapshot-item">
-            <img src="assets/img/team/amrutha-swaminathan.webp" alt="Amrutha Swaminathan" class="team-snapshot-photo" width="140" height="140">
-            <div class="team-snapshot-name">Amrutha Swaminathan</div>
-            <div class="team-snapshot-role">Principal Investigator</div>
-          </a>
-          <a href="people.html#greeshma-s" class="team-snapshot-item">
-            <img src="assets/img/team/greeshma-s.webp" alt="Greeshma S" class="team-snapshot-photo" width="140" height="140" loading="lazy">
-            <div class="team-snapshot-name">Greeshma S</div>
-            <div class="team-snapshot-role">PhD candidate</div>
-          </a>
-          <a href="people.html#vartika-srivastava" class="team-snapshot-item">
-            <img src="assets/img/team/vartika-srivastava.webp" alt="Vartika Srivastava" class="team-snapshot-photo" width="140" height="140" loading="lazy">
-            <div class="team-snapshot-name">Vartika Srivastava</div>
-            <div class="team-snapshot-role">Int. PhD candidate</div>
-          </a>
-          <a href="people.html#dhiviya-cv" class="team-snapshot-item">
-            <img src="assets/img/team/dhiviya-cv.webp" alt="Dhiviya C V" class="team-snapshot-photo" width="140" height="140" loading="lazy">
-            <div class="team-snapshot-name">Dhiviya C V</div>
-            <div class="team-snapshot-role">PhD candidate</div>
-          </a>
-          <a href="people.html#yuvaraj-m" class="team-snapshot-item">
-            <img src="assets/img/team/yuvaraj-m.webp" alt="Yuvaraj M" class="team-snapshot-photo" width="140" height="140" loading="lazy">
-            <div class="team-snapshot-name">Yuvaraj M</div>
-            <div class="team-snapshot-role">PhD candidate</div>
-          </a>
-          <a href="people.html#pushpinder-singh" class="team-snapshot-item">
-            <img src="assets/img/team/pushpinder-singh.webp" alt="Pushpinder Singh" class="team-snapshot-photo" width="140" height="140" loading="lazy">
-            <div class="team-snapshot-name">Pushpinder Singh</div>
-            <div class="team-snapshot-role">PhD candidate</div>
-          </a>
-          <a href="people.html#athira-ss" class="team-snapshot-item">
-            <img src="assets/img/team/athira-ss.webp" alt="Dr Athira S S" class="team-snapshot-photo" width="140" height="140" loading="lazy">
-            <div class="team-snapshot-name">Dr Athira S S</div>
-            <div class="team-snapshot-role">DBT BioCARe Fellow</div>
-          </a>
-          <a href="people.html#arundhathi-indu-valsaraj" class="team-snapshot-item">
-            <img src="assets/img/team/arundhathi-indu-valsaraj.webp" alt="Arundhathi Indu Valsaraj" class="team-snapshot-photo" width="140" height="140" loading="lazy">
-            <div class="team-snapshot-name">Arundhathi Indu</div>
-            <div class="team-snapshot-role">Project Student</div>
-          </a>
-          <a href="people.html#mrinaliny-s-kurup" class="team-snapshot-item">
-            <img src="assets/img/team/mrinaliny-s-kurup.webp" alt="Mrinaliny S Kurup" class="team-snapshot-photo" width="140" height="140" loading="lazy">
-            <div class="team-snapshot-name">Mrinaliny Kurup</div>
-            <div class="team-snapshot-role">Project Student</div>
-          </a>
-          <a href="people.html#natasha-dandotia" class="team-snapshot-item">
-            <img src="assets/img/team/natasha-dandotia.webp" alt="Natasha Dandotia" class="team-snapshot-photo" width="140" height="140" loading="lazy">
-            <div class="team-snapshot-name">Natasha Dandotia</div>
-            <div class="team-snapshot-role">Project Student</div>
-          </a>
-          <a href="people.html#r-subhashree" class="team-snapshot-item">
-            <img src="assets/img/team/r-subhashree.webp" alt="R Subhashree" class="team-snapshot-photo" width="140" height="140" loading="lazy">
-            <div class="team-snapshot-name">R Subhashree</div>
-            <div class="team-snapshot-role">Project Student</div>
-          </a>
-          <a href="people.html#suvetha-v" class="team-snapshot-item">
-            <img src="assets/img/team/suvetha-v.webp" alt="Suvetha V" class="team-snapshot-photo" width="140" height="140" loading="lazy">
-            <div class="team-snapshot-name">Suvetha V</div>
-            <div class="team-snapshot-role">Project Student</div>
-          </a>
+        <div id="home-latest-news" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+          <article class="card" style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.5rem;">
+            <span class="tape tape-yellow" style="margin-bottom: 0.5rem;">TALK</span>
+            <p style="margin-block: 0.5rem; font-size: 0.95rem;">Vartika presents her work at the No Garland Neuroscience conference at IISER Mohali and NABI.</p>
+            <span class="meta-label">OCTOBER 2026</span>
+          </article>
+          <article class="card" style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.5rem;">
+            <span class="tape tape-blue" style="margin-bottom: 0.5rem;">AWARD</span>
+            <p style="margin-block: 0.5rem; font-size: 0.95rem;">Vartika receives the IAN Travel Grant to attend the 42nd Annual Meeting of the Indian Academy of Neurosciences.</p>
+            <span class="meta-label">OCTOBER 2026</span>
+          </article>
+          <article class="card" style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.5rem;">
+            <span class="tape tape-black" style="margin-bottom: 0.5rem;">TALK</span>
+            <p style="margin-block: 0.5rem; font-size: 0.95rem;">Amrutha delivers an invited talk at the School of Computational and Integrative Sciences, JNU, New Delhi.</p>
+            <span class="meta-label">OCTOBER 2026</span>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Join Us Band -->
-    <section class="section-dark" style="padding-block:5rem; border-top:1px solid var(--border-dark);">
-      <div class="container" style="text-align:center; max-width:800px;">
-        <p class="mono-eyebrow" style="color:var(--text-muted-on-dark);">Opportunities at IISER-TVM</p>
-        <h2 style="font-size:clamp(2rem, 3.5vw, 2.75rem); margin-bottom:1rem; color:#FFFFFF;">Join Our Research Group</h2>
-        <p style="font-size:1.15rem; line-height:1.65; color:var(--text-muted-on-dark); margin-bottom:2rem;">
-          We are a young group situated on a campus surrounded by hills and in the lap of nature. We welcome inquiries from prospective postdoctoral researchers, graduate students, and project fellows.
-        </p>
-        <a href="join.html" class="btn btn-light" style="padding:0.875rem 2rem; font-size:1rem;">Explore Opportunities & Contact →</a>
+    <!-- Join Us Band (Single Dark Band on Page) -->
+    <section class="section-dark" style="padding-block: 4rem;">
+      <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
+        <div style="max-width: 60ch;">
+          <div class="section-marker">
+            <span class="tape tape-yellow" style="color: #111 !important;">OPPORTUNITIES</span>
+          </div>
+          <h2 style="color: var(--on-dark); margin-bottom: 0.75rem;">Interested in joining MNDL?</h2>
+          <p style="color: var(--on-dark-muted); line-height: 1.6;">
+            We are a young, collaborative laboratory based in the School of Biology at IISER Thiruvananthapuram, surrounded by the Western Ghats. We welcome motivated postdoctoral fellows, doctoral students, and project interns.
+          </p>
+        </div>
+        <div>
+          <a href="join.html" class="btn" style="background-color: var(--tape-yellow); color: #111; font-family: var(--font-mono); font-size: 0.9rem; font-weight: 600; padding: 0.85rem 1.5rem; border-radius: var(--radius-sm); border: 1.5px solid #111; text-decoration: none; display: inline-block;">
+            View Opportunities &rarr;
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Site Footer (Dark Band) -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <div class="footer-brand-title">Molecular Neurodevelopment Lab</div>
+          <div class="footer-mini-plate" style="margin-bottom: 1rem;" aria-hidden="true"></div>
+          <p class="footer-brand-title">Molecular Neurodevelopment Lab</p>
           <p class="footer-tagline">"Understanding the contribution of molecules to behaviour and disease"</p>
-          <p>
-            School of Biology<br>
-            Indian Institute of Science Education and Research Thiruvananthapuram
+          <p style="font-size: 0.85rem; color: var(--on-dark-muted); line-height: 1.6;">
+            B108, Molecular Neurodevelopment Lab<br>
+            School of Biology, IISER Thiruvananthapuram<br>
+            Maruthamala PO, Vithura, Thiruvananthapuram 695551<br>
+            Kerala, India
           </p>
         </div>
 
         <div class="footer-col">
-          <h4>Laboratory Address</h4>
-          <p>
-            Room B108, School of Biology<br>
-            IISER Thiruvananthapuram<br>
-            Maruthamala PO, Vithura<br>
-            Thiruvananthapuram 695551, Kerala, India
-          </p>
-          <p style="margin-top:0.75rem;">
-            <strong>Email:</strong> <a href="mailto:amrutha.swaminathan@iisertvm.ac.in">amrutha.swaminathan@iisertvm.ac.in</a><br>
-            <strong>PI Phone:</strong> +91-471-2778348<br>
-            <strong>Lab Phone:</strong> +91-471-2778354
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Institutional Links</h4>
+          <h4>Directory Coordinates</h4>
           <ul class="footer-links">
-            <li><a href="https://biology.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">School of Biology ↗</a></li>
-            <li><a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">IISER Thiruvananthapuram ↗</a></li>
-            <li><a href="https://www.iisertvm.ac.in/pages/phd_programme" target="_blank" rel="noopener noreferrer">IISER-TVM PhD Programme ↗</a></li>
-            <li><a href="https://www.openstreetmap.org/search?query=IISER%20Thiruvananthapuram#map=16/8.6833/77.1450" target="_blank" rel="noopener noreferrer">Campus Map (OSM) ↗</a></li>
+            <li><a href="research.html">A1 · Research Programs</a></li>
+            <li><a href="people.html">A2 · Personnel & Alumni</a></li>
+            <li><a href="publications.html">A3 · Verified Publications</a></li>
+            <li><a href="news.html">A4 · Lab Dispatches</a></li>
+            <li><a href="gallery.html">A5 · Life in the Lab</a></li>
+            <li><a href="join.html">A6 · Opportunities & Contact</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Scholarly Profiles</h4>
+          <h4>Institutional Affiliations</h4>
           <ul class="footer-links">
-            <li><a href="https://scholar.google.com/citations?hl=en&user=fxPimXIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></li>
-            <li><a href="https://www.linkedin.com/in/amrutha-swaminathan-2b568717/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-            <li><a href="https://x.com/AmruthaSwamina1" target="_blank" rel="noopener noreferrer">X (Twitter) @AmruthaSwamina1 ↗</a></li>
+            <li><a href="https://biology.iisertvm.ac.in/" target="_blank" rel="noopener">School of Biology, IISER-TVM &rarr;</a></li>
+            <li><a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener">IISER Thiruvananthapuram &rarr;</a></li>
+            <li><a href="https://www.iisertvm.ac.in/pages/phd_programme" target="_blank" rel="noopener">IISER-TVM PhD Programme &rarr;</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact & Connect</h4>
+          <p style="margin-bottom: 0.5rem;">
+            <strong>Email:</strong> <a href="mailto:amrutha.swaminathan@iisertvm.ac.in" style="color: #8BB8E8;">amrutha.swaminathan@iisertvm.ac.in</a>
+          </p>
+          <p style="margin-bottom: 0.5rem; font-family: var(--font-mono); font-size: 0.8rem;">
+            <strong>Phone (PI):</strong> +91-471-2778348<br>
+            <strong>Phone (Lab):</strong> +91-471-2778354
+          </p>
+          <ul class="footer-links" style="margin-top: 1rem;">
+            <li><a href="https://scholar.google.com/citations?hl=en&user=fxPimXIAAAAJ" target="_blank" rel="noopener">Google Scholar Profile &rarr;</a></li>
+            <li><a href="https://www.linkedin.com/in/amrutha-swaminathan-2b568717/" target="_blank" rel="noopener">LinkedIn Profile &rarr;</a></li>
+            <li><a href="https://x.com/AmruthaSwamina1" target="_blank" rel="noopener">X / Twitter (@AmruthaSwamina1) &rarr;</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>© <span data-current-year>2026</span> Molecular Neurodevelopment Lab, IISER Thiruvananthapuram</div>
-        <div>Last updated: <time id="site-last-updated">2026-11-30</time></div>
+        <p>&copy; <span data-current-year>2026</span> Molecular Neurodevelopment Lab · IISER Thiruvananthapuram. All rights reserved.</p>
+        <p>Built with bench-instrument interface principles · Last updated: <span id="site-last-updated">November 2026</span></p>
       </div>
     </div>
   </footer>
 
+  <!-- Scripts -->
   <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

@@ -1,7 +1,14 @@
 /**
- * People Page Renderer
- * Renders PI, Doctoral researchers, Fellows, Project students, Alumni, Minor project students, and Interns.
+ * Molecular Neurodevelopment Lab (MNDL)
+ * People Page Renderer (Addendum A: A5.3)
+ *
+ * Sample Card & Tube Label interface for laboratory personnel and alumni.
+ * Tape colours:
+ *   - PhD Researcher = .tape-black
+ *   - Research Fellow = .tape-blue
+ *   - Project Student = .tape-clear
  */
+
 import { fetchJson } from './config.js';
 
 export async function initPeople() {
@@ -12,92 +19,139 @@ export async function initPeople() {
   if (!data) {
     container.innerHTML = `
       <div class="callout-box" style="margin-block: 2rem;">
-        <p>Unable to load member profiles dynamically. Please contact <a href="mailto:amrutha.swaminathan@iisertvm.ac.in">amrutha.swaminathan@iisertvm.ac.in</a>.</p>
+        <p>Unable to load personnel records dynamically. Please contact <a href="mailto:amrutha.swaminathan@iisertvm.ac.in">amrutha.swaminathan@iisertvm.ac.in</a>.</p>
       </div>
     `;
     return;
   }
 
-  // 1. PI Section
+  let personCounter = 1;
+
+  // 1. PI Section (Amrutha Swaminathan)
   const pi = data.pi;
   const piHtml = `
-    <div class="pi-block">
-      <div class="pi-photo-col">
-        <picture>
-          <source srcset="${pi.photo}" type="image/webp">
-          <img src="${pi.photo_fallback}" alt="${pi.name}" class="pi-photo" width="320" height="320">
-        </picture>
-        <div class="pi-contacts">
-          <a href="mailto:${pi.email}" class="member-email" style="font-size:0.875rem;">
-            ✉ ${pi.email}
-          </a>
-          <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-muted);">
-            ☎ ${pi.phone}
-          </span>
-          <div style="display:flex; gap:1rem; margin-top:0.5rem;">
-            <a href="${pi.links.scholar}" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono); font-size:0.8rem;">Scholar ↗</a>
-            <a href="${pi.links.linkedin}" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono); font-size:0.8rem;">LinkedIn ↗</a>
-            <a href="${pi.links.twitter}" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono); font-size:0.8rem;">X / Twitter ↗</a>
+    <section class="section-bench" style="border-bottom: 1.5px solid var(--rule); padding-bottom: 3.5rem;">
+      <div class="section-marker">
+        <span class="tape tape-black tape-tilt-1">MNDL-02 / PRINCIPAL INVESTIGATOR</span>
+      </div>
+      <div class="pi-block" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; align-items: start; margin-top: 1.5rem;">
+        <div class="pi-photo-col" style="max-width: 340px;">
+          <div style="background-color: var(--plate); padding: 0.75rem; border: 1.5px solid var(--ink); border-radius: var(--radius-md);">
+            <picture>
+              <source srcset="${pi.photo}" type="image/webp">
+              <img src="${pi.photo_fallback}" alt="${pi.name}" class="pi-photo" width="320" height="320" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border: 1.5px solid var(--ink); border-radius: var(--radius-sm);">
+            </picture>
+            <div style="margin-top: 0.75rem; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.75rem;">
+              <span>MNDL-PI</span>
+              <span class="tape tape-black">PRINCIPAL INVESTIGATOR</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.25rem; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.6;">
+            <div><strong>Email:</strong> <a href="mailto:${pi.email}">${pi.email}</a></div>
+            <div><strong>Phone:</strong> ${pi.phone}</div>
+            <div style="margin-top: 0.5rem; display: flex; gap: 0.75rem;">
+              <a href="${pi.links.scholar}" target="_blank" rel="noopener">Scholar &rarr;</a>
+              <a href="${pi.links.linkedin}" target="_blank" rel="noopener">LinkedIn &rarr;</a>
+              <a href="${pi.links.twitter}" target="_blank" rel="noopener">X &rarr;</a>
+            </div>
           </div>
         </div>
+
+        <div class="pi-info-col">
+          <h2 style="font-size: 2.6rem; margin-bottom: 0.5rem;">${pi.name}</h2>
+          <p class="lead-paragraph" style="font-size: 1.2rem; margin-bottom: 1.25rem; color: var(--ink);">
+            ${pi.short_bio}
+          </p>
+          <p style="font-size: 1rem; line-height: 1.65; margin-bottom: 1.5rem; color: var(--ink-muted);">
+            ${pi.full_bio}
+          </p>
+
+          <h3 style="font-size: 1.2rem; margin-top: 2rem; margin-bottom: 1rem;">Academic &amp; Research Trajectory</h3>
+          <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+            ${pi.career_timeline.map(item => `
+              <li style="display: flex; gap: 1rem; font-size: 0.95rem; border-left: 2px solid var(--ink); padding-left: 1rem;">
+                <span style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; min-width: 90px; color: var(--ink);">${item.period}</span>
+                <span style="color: var(--ink-muted);">${item.details}</span>
+              </li>
+            `).join('')}
+          </ul>
+
+          <p style="font-size: 0.88rem; color: var(--ink-muted); margin-top: 1.5rem; font-style: italic;">
+            Outside the lab: ${pi.interests_outside}
+          </p>
+        </div>
       </div>
-      <div class="pi-info-col">
-        <span class="pi-role-tag">${pi.title}</span>
-        <h2>${pi.name}</h2>
-        <p class="lead-paragraph" style="margin-bottom:1.5rem; font-size:1.15rem;">${pi.short_bio}</p>
-        <p style="font-size:1rem; line-height:1.65; margin-bottom:1.5rem;">${pi.full_bio}</p>
-        
-        <h4 style="font-size:1.1rem; margin-top:2rem; margin-bottom:0.75rem;">Academic & Research Trajectory</h4>
-        <ul class="career-timeline">
-          ${pi.career_timeline.map(item => `
-            <li class="career-item">
-              <div class="career-period">${item.period}</div>
-              <div class="career-desc">${item.details}</div>
-            </li>
-          `).join('')}
-        </ul>
-        <p style="font-size:0.9rem; color:var(--text-muted); margin-top:1.5rem;">
-          <em>Outside the lab:</em> ${pi.interests_outside}
-        </p>
-      </div>
-    </div>
+    </section>
   `;
 
-  // 2. Member Card Helper
-  function renderMemberCard(m) {
+  // 2. Sample Card / Tube Label Generator for Current Members
+  function renderMemberSampleCard(m, roleCategory) {
+    const pId = `MNDL-P${personCounter.toString().padStart(2, '0')}`;
+    personCounter++;
+
+    let tapeClass = 'tape-clear';
+    let roleText = m.title;
+    if (roleCategory === 'doctoral') {
+      tapeClass = 'tape-black';
+      roleText = 'PHD RESEARCHER';
+    } else if (roleCategory === 'fellow') {
+      tapeClass = 'tape-blue';
+      roleText = 'RESEARCH FELLOW';
+    } else if (roleCategory === 'project') {
+      tapeClass = 'tape-clear';
+      roleText = 'PROJECT STUDENT';
+    }
+
     const photoHtml = m.photo ? `
       <picture>
         <source srcset="${m.photo}" type="image/webp">
-        <img src="${m.photo_fallback}" alt="${m.name}" class="member-photo" loading="lazy" width="300" height="300">
+        <img src="${m.photo_fallback}" alt="${m.name}" class="member-photo" loading="lazy" width="300" height="300" 
+             style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border: 1.5px solid var(--ink); border-radius: var(--radius-sm);">
       </picture>
     ` : `
-      <div class="member-placeholder" aria-label="Photo placeholder">
+      <div style="width: 100%; aspect-ratio: 1/1; background-color: var(--plate); border: 1.5px solid var(--ink); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 1.5rem; color: var(--ink-muted);">
         ${getInitials(m.name)}
       </div>
     `;
 
     const emailHtml = (m.show_email && m.email) ? `
-      <a href="mailto:${m.email}" class="member-email" title="Email ${m.name}">
-        ✉ ${m.email}
-      </a>
+      <div style="margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.78rem;">
+        <a href="mailto:${m.email}" style="color: var(--blue);">✉ ${m.email}</a>
+      </div>
     ` : '';
 
     return `
-      <article class="member-card" id="${m.id}">
-        <div class="member-photo-wrap">
-          ${photoHtml}
-        </div>
-        <div class="member-body">
-          <h3 class="member-name">${m.name}</h3>
-          <div class="member-title">${m.title}</div>
-          <p class="member-summary">${m.research_summary || ''}</p>
-          
-          <details class="member-details">
-            <summary>Read bio</summary>
-            <p class="member-bio-text">${m.full_bio}</p>
+      <article class="sample-card tube-label" id="${m.id}" style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <!-- Tube Header -->
+          <div class="tube-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed var(--rule); padding-bottom: 0.5rem; margin-bottom: 0.75rem;">
+            <span class="tube-id" style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em;">${pId}</span>
+            <span class="tape ${tapeClass}">${roleText}</span>
+          </div>
+
+          <!-- Photo with Ink Outline -->
+          <div style="margin-bottom: 0.85rem;">
+            ${photoHtml}
+          </div>
+
+          <!-- Name & Official Title -->
+          <h3 style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 400; margin-bottom: 0.25rem; line-height: 1.1;">${m.name}</h3>
+          <div class="meta-label" style="margin-bottom: 0.75rem; font-size: 0.72rem;">${m.title}</div>
+
+          <!-- One-line research interest -->
+          <p style="font-size: 0.88rem; color: var(--ink); line-height: 1.5; margin-bottom: 0.75rem;">
+            ${m.research_summary || ''}
+          </p>
+
+          <!-- Expandable Bio -->
+          <details style="margin-top: 0.5rem; font-size: 0.85rem;">
+            <summary style="font-family: var(--font-mono); font-size: 0.75rem; cursor: pointer; color: var(--blue);">Read bio &rarr;</summary>
+            <p style="margin-top: 0.5rem; color: var(--ink-muted); line-height: 1.5;">${m.full_bio}</p>
           </details>
-          ${emailHtml}
         </div>
+
+        ${emailHtml}
       </article>
     `;
   }
@@ -108,36 +162,39 @@ export async function initPeople() {
 
   // 3. Doctoral Researchers
   const docHtml = `
-    <section class="member-group" style="margin-bottom:4rem;">
-      <h3 style="border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
-        Doctoral Researchers
-      </h3>
-      <div class="people-grid">
-        ${data.current_members.doctoral.map(renderMemberCard).join('')}
+    <section class="section-bench" style="border-bottom: 1.5px solid var(--rule); padding-block: 3rem;">
+      <div class="section-marker">
+        <span class="tape tape-black">DOCTORAL RESEARCHERS</span>
+      </div>
+      <h2 style="margin-bottom: 1.5rem;">PhD Students</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+        ${data.current_members.doctoral.map(m => renderMemberSampleCard(m, 'doctoral')).join('')}
       </div>
     </section>
   `;
 
-  // 4. Fellows
+  // 4. Research Fellows
   const fellowHtml = `
-    <section class="member-group" style="margin-bottom:4rem;">
-      <h3 style="border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
-        Research Fellows
-      </h3>
-      <div class="people-grid">
-        ${data.current_members.fellow.map(renderMemberCard).join('')}
+    <section class="section-bench" style="border-bottom: 1.5px solid var(--rule); padding-block: 3rem;">
+      <div class="section-marker">
+        <span class="tape tape-blue">POSTDOCTORAL / RESEARCH FELLOWS</span>
+      </div>
+      <h2 style="margin-bottom: 1.5rem;">Fellows</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+        ${data.current_members.fellow.map(m => renderMemberSampleCard(m, 'fellow')).join('')}
       </div>
     </section>
   `;
 
   // 5. Project Students
   const projectHtml = `
-    <section class="member-group" style="margin-bottom:4rem;">
-      <h3 style="border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
-        Project Students
-      </h3>
-      <div class="people-grid">
-        ${data.current_members.project_students.map(renderMemberCard).join('')}
+    <section class="section-bench" style="border-bottom: 1.5px solid var(--rule); padding-block: 3rem;">
+      <div class="section-marker">
+        <span class="tape tape-clear">MASTER'S &amp; PROJECT RESEARCHERS</span>
+      </div>
+      <h2 style="margin-bottom: 1.5rem;">Project Students</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+        ${data.current_members.project_students.map(m => renderMemberSampleCard(m, 'project')).join('')}
       </div>
     </section>
   `;
@@ -147,49 +204,56 @@ export async function initPeople() {
     const photo = a.photo ? `
       <picture>
         <source srcset="${a.photo}" type="image/webp">
-        <img src="${a.photo_fallback}" alt="${a.name}" class="alumni-photo" loading="lazy" width="80" height="80">
+        <img src="${a.photo_fallback}" alt="${a.name}" loading="lazy" width="80" height="80" 
+             style="width: 72px; height: 72px; aspect-ratio: 1/1; object-fit: cover; border: 1.5px solid var(--ink); border-radius: var(--radius-sm); flex-shrink: 0;">
       </picture>
     ` : `
-      <div class="alumni-placeholder">${getInitials(a.name)}</div>
+      <div style="width: 72px; height: 72px; background-color: var(--plate); border: 1.5px solid var(--ink); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 1.1rem; flex-shrink: 0;">
+        ${getInitials(a.name)}
+      </div>
     `;
 
     const dest = a.destination ? `
-      <div class="alumni-dest">
-        <span class="meta-label" style="font-size:0.7rem; display:block;">Now at:</span>
-        ${a.destination}
+      <div style="margin-top: 0.35rem; font-size: 0.82rem; color: var(--ink);">
+        <strong style="font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase;">Now at:</strong> ${a.destination}
       </div>
     ` : '';
 
     const honor = a.honors ? `
-      <div class="alumni-honor">★ ${a.honors}</div>
+      <div style="margin-top: 0.25rem; font-size: 0.8rem; color: var(--amber-text); font-weight: 600;">★ ${a.honors}</div>
     ` : '';
 
     return `
-      <div class="alumni-card">
+      <div class="alumni-card" style="background-color: var(--well); border: 1.5px solid var(--rule); border-radius: var(--radius-md); padding: 1rem; display: flex; gap: 1rem; align-items: center;">
         ${photo}
-        <h4 class="alumni-name">${a.name}</h4>
-        <div class="alumni-role">${a.role} (${a.tenure})</div>
-        ${dest}
-        ${honor}
+        <div>
+          <h4 style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; margin-bottom: 0.15rem;">${a.name}</h4>
+          <div class="meta-label" style="font-size: 0.72rem;">${a.role} · ${a.tenure}</div>
+          ${dest}
+          ${honor}
+        </div>
       </div>
     `;
   }).join('');
 
   const alumniHtml = `
-    <section class="alumni-section" style="margin-bottom:4rem;">
-      <h3 style="border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
-        Alumni
-      </h3>
-      <div style="margin-bottom:2rem; border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden;">
+    <section class="section-bench" style="border-bottom: 1.5px solid var(--rule); padding-block: 3rem;">
+      <div class="section-marker">
+        <span class="tape tape-black">LAB ALUMNI</span>
+      </div>
+      <h2 style="margin-bottom: 1.5rem;">Alumni</h2>
+
+      <div style="margin-bottom: 2rem; border: 1.5px solid var(--ink); border-radius: var(--radius-md); overflow: hidden; background-color: var(--well);">
         <picture>
           <source srcset="${data.alumni_group_photo.webp}" type="image/webp">
-          <img src="${data.alumni_group_photo.jpg}" alt="${data.alumni_group_photo.caption}" style="width:100%; max-height:450px; object-fit:cover;" loading="lazy">
+          <img src="${data.alumni_group_photo.jpg}" alt="${data.alumni_group_photo.caption}" style="width: 100%; max-height: 480px; object-fit: cover;" loading="lazy">
         </picture>
-        <p style="padding:0.75rem 1rem; font-size:0.85rem; color:var(--text-muted); background:#FFF; border-top:1px solid var(--border-light);">
+        <p style="padding: 0.85rem 1.25rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); margin: 0; border-top: 1px solid var(--rule); background-color: var(--plate);">
           ${data.alumni_group_photo.caption}
         </p>
       </div>
-      <div class="alumni-grid">
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
         ${alumniCards}
       </div>
     </section>
@@ -197,34 +261,37 @@ export async function initPeople() {
 
   // 7. Minor Project Students & Interns
   const minorHtml = data.minor_project_students.map(m => `
-    <li>
-      <span class="roster-name">${m.name}</span>
-      <span class="roster-sub">${m.school} (${m.year})</span>
+    <li style="padding-block: 0.35rem; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; font-size: 0.88rem;">
+      <strong>${m.name}</strong>
+      <span class="meta-label">${m.school} (${m.year})</span>
     </li>
   `).join('');
 
   const internHtml = data.interns.map(it => `
-    <li>
-      <span class="roster-name">${it.name}</span>
-      <span class="roster-sub">${it.institution}</span>
+    <li style="padding-block: 0.35rem; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; font-size: 0.88rem;">
+      <strong>${it.name}</strong>
+      <span class="meta-label">${it.institution}</span>
     </li>
   `).join('');
 
   const rosterHtml = `
-    <section class="roster-section" style="margin-bottom:2rem;">
-      <h3 style="border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
-        Project Students & Interns
-      </h3>
-      <div class="simple-roster-grid">
-        <div class="roster-card">
-          <h4 style="margin-bottom:1rem; font-size:1.15rem; color:var(--accent);">Minor Project Students</h4>
-          <ul class="roster-list">
+    <section class="section-bench" style="padding-block: 3rem;">
+      <div class="section-marker">
+        <span class="tape tape-clear">ACADEMIC ROSTERS</span>
+      </div>
+      <h2 style="margin-bottom: 1.5rem;">Project Students &amp; Interns</h2>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+        <div style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.5rem;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 1rem;">Minor Project Students</h3>
+          <ul style="list-style: none; padding: 0;">
             ${minorHtml}
           </ul>
         </div>
-        <div class="roster-card">
-          <h4 style="margin-bottom:1rem; font-size:1.15rem; color:var(--accent);">Summer & Research Interns</h4>
-          <ul class="roster-list">
+
+        <div style="background-color: var(--well); border: 1.5px solid var(--ink); border-radius: var(--radius-md); padding: 1.5rem;">
+          <h3 style="font-size: 1.15rem; margin-bottom: 1rem;">Summer &amp; Research Interns</h3>
+          <ul style="list-style: none; padding: 0;">
             ${internHtml}
           </ul>
         </div>

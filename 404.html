@@ -3,13 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page Not Found | Molecular Neurodevelopment Lab</title>
+  <title>Well Not Found | Molecular Neurodevelopment Lab</title>
   <meta name="robots" content="noindex, follow">
 
   <!-- Fallback base href updater for GitHub Pages depth handling -->
   <script>
     (function() {
-      // If served from a GitHub Pages subpath e.g. /username/repo/
       var path = window.location.pathname;
       var match = path.match(/^(\/[^\/]+\/)/);
       if (window.location.hostname.endsWith('github.io') && match) {
@@ -25,9 +24,15 @@
   <link rel="alternate icon" href="assets/img/brand/favicon-32.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
 
+  <!-- Font Preloads -->
+  <link rel="preload" href="assets/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
   <!-- Stylesheets -->
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/label.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
 </head>
@@ -38,20 +43,46 @@
   <header class="site-header">
     <div class="container header-container">
       <a href="index.html" class="brand-link" aria-label="Molecular Neurodevelopment Lab Home">
-        <div class="brand-mark">MN</div>
+        <div class="mini-plate-mark" aria-hidden="true">
+          <svg class="mini-plate-svg" viewBox="0 0 44 32" width="44" height="32" role="img"><rect x="1" y="1" width="42" height="30" rx="4" fill="var(--plate)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="9" cy="9" r="4" fill="var(--blue)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="22" cy="9" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="35" cy="9" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="9" cy="23" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="22" cy="23" r="4" fill="var(--amber)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="35" cy="23" r="4" fill="var(--well)" stroke="var(--ink)" stroke-width="1.2"/></svg>
+        </div>
         <div class="brand-text">
-          <span class="brand-title">Molecular Neurodevelopment Lab</span>
-          <span class="brand-subtitle">School of Biology · IISER Thiruvananthapuram</span>
+          <span class="brand-wordmark">Molecular Neurodevelopment Lab</span>
         </div>
       </a>
 
+      <!-- Desktop Navigation -->
       <nav class="nav-desktop" aria-label="Primary Navigation">
-        <a href="research.html" class="nav-link">Research</a>
-        <a href="people.html" class="nav-link">People</a>
-        <a href="publications.html" class="nav-link">Publications</a>
-        <a href="news.html" class="nav-link">News</a>
-        <a href="gallery.html" class="nav-link">Life in the Lab</a>
-        <a href="join.html" class="nav-link">Join Us</a>
+        <a href="research.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A1</span>
+          <span class="well-nav-text">Research</span>
+        </a>
+        <a href="people.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A2</span>
+          <span class="well-nav-text">People</span>
+        </a>
+        <a href="publications.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A3</span>
+          <span class="well-nav-text">Publications</span>
+        </a>
+        <a href="news.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A4</span>
+          <span class="well-nav-text">News</span>
+        </a>
+        <a href="gallery.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A5</span>
+          <span class="well-nav-text">Life in the Lab</span>
+        </a>
+        <a href="join.html" class="well-nav-link">
+          <span class="well-nav-icon" aria-hidden="true"></span>
+          <span class="well-nav-coord">A6</span>
+          <span class="well-nav-text">Join Us</span>
+        </a>
       </nav>
 
       <button type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
@@ -63,82 +94,129 @@
   </header>
 
   <!-- Mobile Drawer -->
-  <div id="mobile-nav" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-    <a href="index.html" class="mobile-nav-link">Home</a>
-    <a href="research.html" class="mobile-nav-link">Research</a>
-    <a href="people.html" class="mobile-nav-link">People</a>
-    <a href="publications.html" class="mobile-nav-link">Publications</a>
-    <a href="news.html" class="mobile-nav-link">News</a>
-    <a href="gallery.html" class="mobile-nav-link">Life in the Lab</a>
-    <a href="join.html" class="mobile-nav-link">Join Us</a>
+  <div id="mobile-nav" class="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <a href="index.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A0</span>
+      <span class="well-nav-text">Home</span>
+    </a>
+    <a href="research.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A1</span>
+      <span class="well-nav-text">Research</span>
+    </a>
+    <a href="people.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A2</span>
+      <span class="well-nav-text">People</span>
+    </a>
+    <a href="publications.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A3</span>
+      <span class="well-nav-text">Publications</span>
+    </a>
+    <a href="news.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A4</span>
+      <span class="well-nav-text">News</span>
+    </a>
+    <a href="gallery.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A5</span>
+      <span class="well-nav-text">Life in the Lab</span>
+    </a>
+    <a href="join.html" class="well-nav-link">
+      <span class="well-nav-icon"></span>
+      <span class="well-nav-coord">A6</span>
+      <span class="well-nav-text">Join Us</span>
+    </a>
   </div>
 
-  <main id="main-content" style="display:flex; align-items:center; justify-content:center; min-height:65vh; padding-block:4rem;">
-    <div class="container" style="max-width:680px; text-align:center;">
-      <span class="mono-eyebrow" style="color:var(--accent-2); font-size:1.1rem; margin-bottom:1rem; display:block;">404 · Error</span>
-      <h1 style="font-size:clamp(2.5rem, 5vw, 3.5rem); margin-bottom:1.5rem;">Page Not Found</h1>
-      <p style="font-size:1.15rem; color:var(--text-muted); line-height:1.6; margin-bottom:2.5rem;">
-        The requested URL was not found on this server. It may have been moved, renamed, or replaced during our transition from the old website.
-      </p>
-
-      <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; margin-bottom:3rem;">
-        <a href="index.html" class="btn btn-primary">Return to Homepage →</a>
-        <a href="research.html" class="btn btn-outline">Our Research</a>
-        <a href="people.html" class="btn btn-outline">Lab Members</a>
-        <a href="publications.html" class="btn btn-outline">Publications</a>
+  <main id="main-content" style="min-height: 70vh; display: flex; align-items: center; justify-content: center; padding-block: 4rem;">
+    <div class="container" style="max-width: 680px; text-align: center;">
+      <div class="section-marker" style="justify-content: center;">
+        <span class="tape tape-black">ERROR 404</span>
       </div>
 
-      <p style="font-size:0.9rem; color:var(--text-muted);">
-        Looking for specific scientific papers? Browse our <a href="https://scholar.google.com/citations?hl=en&user=fxPimXIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar profile</a> or reach us at <a href="mailto:amrutha.swaminathan@iisertvm.ac.in">amrutha.swaminathan@iisertvm.ac.in</a>.
+      <!-- Empty Plate Container -->
+      <div id="empty-plate-container" style="max-width: 560px; margin-inline: auto; margin-bottom: 2rem;">
+        <!-- Fallback SVG -->
+        <svg class="empty-plate-svg" viewBox="0 0 560 360" role="img" aria-label="Empty 96-well plate showing well not found">
+          <rect x="8" y="8" width="544" height="344" rx="14" fill="var(--plate)" stroke="var(--ink)" stroke-width="1.5" />
+          <rect x="120" y="125" width="320" height="110" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5" />
+          <text x="280" y="157" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--ink)">MNDL / ERROR 404</text>
+          <text x="280" y="183" text-anchor="middle" font-family="var(--font-display)" font-size="24" fill="var(--ink)">Well not found.</text>
+          <text x="280" y="209" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">COORDINATE: NOT LOCATED</text>
+        </svg>
+      </div>
+
+      <p style="font-size: 1.1rem; color: var(--ink-muted); margin-bottom: 2rem;">
+        The coordinate you requested does not correspond to an occupied well in our lab directory. Please choose one of the main lab sections below:
       </p>
+
+      <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem;">
+        <a href="index.html" class="tape tape-black" style="text-decoration: none; padding: 0.5rem 1rem;">A0 · Home</a>
+        <a href="research.html" class="tape tape-clear" style="text-decoration: none; padding: 0.5rem 1rem;">A1 · Research</a>
+        <a href="people.html" class="tape tape-clear" style="text-decoration: none; padding: 0.5rem 1rem;">A2 · People</a>
+        <a href="publications.html" class="tape tape-clear" style="text-decoration: none; padding: 0.5rem 1rem;">A3 · Publications</a>
+        <a href="news.html" class="tape tape-clear" style="text-decoration: none; padding: 0.5rem 1rem;">A4 · News</a>
+        <a href="gallery.html" class="tape tape-clear" style="text-decoration: none; padding: 0.5rem 1rem;">A5 · Life in the Lab</a>
+        <a href="join.html" class="tape tape-clear" style="text-decoration: none; padding: 0.5rem 1rem;">A6 · Join Us</a>
+      </div>
     </div>
   </main>
 
-  <!-- Footer -->
+  <!-- Site Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <div class="footer-brand-title">Molecular Neurodevelopment Lab</div>
+          <div class="footer-mini-plate" style="margin-bottom: 1rem;" aria-hidden="true"></div>
+          <p class="footer-brand-title">Molecular Neurodevelopment Lab</p>
           <p class="footer-tagline">"Understanding the contribution of molecules to behaviour and disease"</p>
-          <p>
-            School of Biology<br>
-            Indian Institute of Science Education and Research Thiruvananthapuram
+          <p style="font-size: 0.85rem; color: var(--on-dark-muted); line-height: 1.6;">
+            B108, Molecular Neurodevelopment Lab<br>
+            School of Biology, IISER Thiruvananthapuram<br>
+            Maruthamala PO, Vithura, Thiruvananthapuram 695551<br>
+            Kerala, India
           </p>
         </div>
 
         <div class="footer-col">
-          <h4>Laboratory Address</h4>
-          <p>
-            Room B108, School of Biology<br>
-            IISER Thiruvananthapuram<br>
-            Maruthamala PO, Vithura<br>
-            Thiruvananthapuram 695551, Kerala, India
+          <h4>Directory Coordinates</h4>
+          <ul class="footer-links">
+            <li><a href="research.html">A1 · Research Programs</a></li>
+            <li><a href="people.html">A2 · Personnel & Alumni</a></li>
+            <li><a href="publications.html">A3 · Verified Publications</a></li>
+            <li><a href="news.html">A4 · Lab Dispatches</a></li>
+            <li><a href="gallery.html">A5 · Life in the Lab</a></li>
+            <li><a href="join.html">A6 · Opportunities & Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Institutional Affiliations</h4>
+          <ul class="footer-links">
+            <li><a href="https://biology.iisertvm.ac.in/" target="_blank" rel="noopener">School of Biology, IISER-TVM &rarr;</a></li>
+            <li><a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener">IISER Thiruvananthapuram &rarr;</a></li>
+            <li><a href="https://www.iisertvm.ac.in/pages/phd_programme" target="_blank" rel="noopener">IISER-TVM PhD Programme &rarr;</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact & Connect</h4>
+          <p style="margin-bottom: 0.5rem;">
+            <strong>Email:</strong> <a href="mailto:amrutha.swaminathan@iisertvm.ac.in" style="color: #8BB8E8;">amrutha.swaminathan@iisertvm.ac.in</a>
           </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Institutional Links</h4>
-          <ul class="footer-links">
-            <li><a href="https://biology.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">School of Biology ↗</a></li>
-            <li><a href="https://www.iisertvm.ac.in/" target="_blank" rel="noopener noreferrer">IISER Thiruvananthapuram ↗</a></li>
-            <li><a href="https://www.iisertvm.ac.in/pages/phd_programme" target="_blank" rel="noopener noreferrer">IISER-TVM PhD Programme ↗</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Scholarly Profiles</h4>
-          <ul class="footer-links">
-            <li><a href="https://scholar.google.com/citations?hl=en&user=fxPimXIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></li>
-            <li><a href="https://www.linkedin.com/in/amrutha-swaminathan-2b568717/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-            <li><a href="https://x.com/AmruthaSwamina1" target="_blank" rel="noopener noreferrer">X (Twitter) @AmruthaSwamina1 ↗</a></li>
-          </ul>
+          <p style="margin-bottom: 0.5rem; font-family: var(--font-mono); font-size: 0.8rem;">
+            <strong>Phone (PI):</strong> +91-471-2778348<br>
+            <strong>Phone (Lab):</strong> +91-471-2778354
+          </p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>© <span data-current-year>2026</span> Molecular Neurodevelopment Lab, IISER Thiruvananthapuram</div>
-        <div>Last updated: <time id="site-last-updated">2026-11-30</time></div>
+        <p>&copy; <span data-current-year>2026</span> Molecular Neurodevelopment Lab · IISER Thiruvananthapuram. All rights reserved.</p>
       </div>
     </div>
   </footer>
